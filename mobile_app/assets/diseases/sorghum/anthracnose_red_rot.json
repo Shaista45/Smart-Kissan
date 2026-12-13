@@ -1,0 +1,32 @@
+{
+  "id": "sorghum_anthracnose_red_rot",
+  "name": "Anthracnose / Red Rot",
+  "name_ur": "اینتھراکنوز / ریڈ راٹ",
+  "crop": "Sorghum",
+  "category": "FUNGAL",
+  "severity": "HIGH",
+  "overview": "Sorghum Anthracnose and Red Rot (Colletotrichum sublineola) infects leaves, stalks, and panicles under warm, rainy conditions. Stalk red rot disrupts water and nutrient transport, leading to broken stalks and shriveled grain.",
+  "symptoms": [
+    "Small circular to elliptical spots with tan centers and reddish-purple to dark borders on leaves.",
+    "Tiny black fruiting bodies (acervuli) with hair-like setae visible at the center of older spots.",
+    "Reddish discoloration along leaf midribs and internal stalk pith when split lengthwise.",
+    "Premature lodging, unfilled panicles, and blackened grain heads in late infections."
+  ],
+  "chemical_treatment": {
+    "name": "Mancozeb 75% WP or Carbendazim 50% WP",
+    "dosage": "2g / Liter Water",
+    "schedule": "Every 10-12 Days",
+    "precaution": "Use gloves and respiratory protection; ensure thorough coverage of midribs and upper canopy."
+  },
+  "organic_treatment": {
+    "name": "Trichoderma viride / Neem Kernel Extract",
+    "dosage": "5ml / Liter Water",
+    "schedule": "Every 7 Days",
+    "precaution": "Store bio-inputs away from direct sunlight and apply during cool evening hours."
+  },
+  "prevention": [
+    "Use certified disease-free sorghum seed treated before planting.",
+    "Rotate sorghum with non-cereal crops and control Johnsongrass reservoir weeds.",
+    "Deep-incorporate infected stalks and stubble immediately after harvest."
+  ]
+}

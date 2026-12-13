@@ -1,0 +1,32 @@
+{
+  "id": "sorghum_rust",
+  "name": "Sorghum Rust",
+  "name_ur": "جوار کا زنگ",
+  "crop": "Sorghum",
+  "category": "FUNGAL",
+  "severity": "MODERATE",
+  "overview": "Sorghum Rust (Puccinia purpurea) is a widespread foliar fungal infection in warm, humid sorghum-growing zones. Heavy rust buildup accelerates leaf senescence, reduces fodder quality, and lowers grain weight.",
+  "symptoms": [
+    "Small purple, red, or tan flecks on lower leaves that develop into raised blister-like pustules.",
+    "Powdery reddish-brown uredinial pustules erupt mainly on the underside of leaves.",
+    "Heavily infected leaves turn reddish-purple, dry out prematurely, and shatter.",
+    "Dark brown to black telial pustules form along leaf blades near crop maturity."
+  ],
+  "chemical_treatment": {
+    "name": "Mancozeb 75% WP or Propiconazole 25% EC",
+    "dosage": "2g / Liter Water",
+    "schedule": "Every 12-14 Days",
+    "precaution": "Maintain recommended dilution and keep livestock out of sprayed fodder fields for 14 days."
+  },
+  "organic_treatment": {
+    "name": "Neem Oil / Potassium Bicarbonate Bio-Spray",
+    "dosage": "5ml / Liter Water",
+    "schedule": "Every 7 Days",
+    "precaution": "Spray evenly on the undersides of leaves in calm weather under 15 km/h wind."
+  },
+  "prevention": [
+    "Grow rust-resistant sorghum varieties suited for Kharif season.",
+    "Avoid overly dense planting and excessive nitrogen fertilization.",
+    "Remove volunteer sorghum plants between cropping cycles."
+  ]
+}

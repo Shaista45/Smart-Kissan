@@ -1,0 +1,32 @@
+{
+  "id": "maize_common_rust",
+  "name": "Common Rust",
+  "name_ur": "عام زنگ (کامن رسٹ)",
+  "crop": "Maize",
+  "category": "FUNGAL",
+  "severity": "MODERATE",
+  "overview": "Common Maize Rust (Puccinia sorghi) is an airborne fungal disease favored by cool-to-warm nights and high relative humidity. Wind-borne spores spread across neighboring maize stands during vegetative and tasseling stages.",
+  "symptoms": [
+    "Small, oval-to-elongated cinnamon-brown powdery pustules (uredinia) on both upper and lower leaf surfaces.",
+    "Pustules rupture the leaf epidermis and release dusty rust-colored spores when touched.",
+    "Chlorotic yellow halos form around dense clusters of pustules as leaf tissue weakens.",
+    "Pustules darken to brownish-black later in the season as teliospores mature."
+  ],
+  "chemical_treatment": {
+    "name": "Mancozeb 75% WP or Azoxystrobin + Tebuconazole",
+    "dosage": "2g / Liter Water",
+    "schedule": "Every 10-14 Days",
+    "precaution": "Avoid spraying before heavy rain; observe a 14-day pre-harvest interval."
+  },
+  "organic_treatment": {
+    "name": "Wettable Sulfur / Neem Oil Spray",
+    "dosage": "3g / Liter Water",
+    "schedule": "Every 7-10 Days",
+    "precaution": "Do not apply sulfur when daytime temperatures exceed 32°C to prevent foliar burn."
+  },
+  "prevention": [
+    "Select rust-tolerant maize cultivars and sow uniformly to avoid late-planted bridge crops.",
+    "Scout fields weekly after morning dew or monsoon showers.",
+    "Maintain balanced potassium and nitrogen nutrition to reduce canopy stress."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "maize_northern_leaf_blight",
+  "name": "Northern Leaf Blight",
+  "name_ur": "ناردرن لیف بلائٹ",
+  "crop": "Maize",
+  "category": "FUNGAL",
+  "severity": "HIGH",
+  "overview": "Northern Corn Leaf Blight (Exserohilum turcicum) is a major foliar fungal disease of maize in humid regions of Punjab. Moderate temperatures (18–27°C) and prolonged dew periods drive rapid lesion expansion, reducing grain fill when upper leaves are infected before silking.",
+  "symptoms": [
+    "Long, elliptical, grayish-green to tan cigar-shaped lesions (2.5 to 15 cm) running parallel to leaf veins.",
+    "Lesions begin on lower canopy leaves and progress upward toward the ear leaf.",
+    "Dark olive-green to black velvety spore masses appear on lesion centers during humid mornings.",
+    "Severe infections merge across leaf blades, causing premature leaf death and stalk lodging."
+  ],
+  "chemical_treatment": {
+    "name": "Mancozeb 75% WP Fungicide Spray",
+    "dosage": "2g / Liter Water",
+    "schedule": "Every 10-14 Days",
+    "precaution": "Wear protective gloves, goggles, and face mask; spray during calm early morning hours."
+  },
+  "organic_treatment": {
+    "name": "Neem Oil / Bacillus subtilis Bio-Fungicide",
+    "dosage": "5ml / Liter Water",
+    "schedule": "Every 7 Days",
+    "precaution": "Apply early morning or late afternoon to avoid leaf scorch and protect beneficial pollinators."
+  },
+  "prevention": [
+    "Plant resistant maize hybrids adapted to local Punjab growing conditions.",
+    "Rotate maize fields for 1–2 seasons with non-host crops such as pulses or oilseeds.",
+    "Plow down or remove heavily infected maize crop residue after harvest."
+  ]
+}

@@ -92,7 +92,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           width: 240,
                           height: 240,
                           decoration: BoxDecoration(
-                            color: AppColors.creamWheat.withOpacity(0.55),
+                            color: AppColors.creamWheat.withValues(alpha: 0.55),
                             shape: BoxShape.circle,
                           ),
                           child: Center(

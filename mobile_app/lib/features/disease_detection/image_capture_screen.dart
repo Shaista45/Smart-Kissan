@@ -13,6 +13,8 @@ class ImageCaptureScreen extends StatefulWidget {
 
 class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
   String _selectedCrop = 'Maize';
+  bool _flashOn = false;
+  bool _isRearCamera = true;
   final ImagePicker _picker = ImagePicker();
 
   Future<void> _captureOrPick(ImageSource source) async {
@@ -62,7 +64,7 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                 children: [
                   IconButton(
                     icon: const Icon(Icons.arrow_back, color: Colors.white),
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => Navigator.maybePop(context),
                   ),
                   const Text(
                     'Scan Crop',
@@ -71,6 +73,24 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: Icon(
+                      _flashOn ? Icons.flash_on : Icons.flash_off,
+                      color: _flashOn ? AppColors.goldenYellow : Colors.white,
+                    ),
+                    onPressed: () {
+                      setState(() => _flashOn = !_flashOn);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          duration: const Duration(seconds: 1),
+                          content: Text(
+                            _flashOn ? 'Flash enabled' : 'Flash disabled',
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -146,7 +166,19 @@ class _ImageCaptureScreenState extends State<ImageCaptureScreen> {
                             color: Colors.white,
                             size: 28,
                           ),
-                          onPressed: () {},
+                          onPressed: () {
+                            setState(() => _isRearCamera = !_isRearCamera);
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                duration: const Duration(seconds: 1),
+                                content: Text(
+                                  _isRearCamera
+                                      ? 'Switched to rear camera'
+                                      : 'Switched to front camera',
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),

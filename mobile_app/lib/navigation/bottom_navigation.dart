@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import '../core/constants/app_constants.dart';
-import '../features/home/home_screen.dart';
+import '../core/localization/app_localizations.dart';
+import '../features/disease_detection/image_capture_screen.dart';
 import '../features/disease_library/disease_library_screen.dart';
 import '../features/farm_notes/farm_notes_screen.dart';
+import '../features/home/home_screen.dart';
 import '../features/profile/profile_screen.dart';
-import '../features/disease_detection/image_capture_screen.dart';
 
 class MainBottomNavigation extends StatefulWidget {
   const MainBottomNavigation({super.key});
@@ -16,15 +17,23 @@ class MainBottomNavigation extends StatefulWidget {
 class _MainBottomNavigationState extends State<MainBottomNavigation> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    DiseaseLibraryScreen(),
-    FarmNotesScreen(),
-    ProfileScreen(),
+  void _switchTab(int index) {
+    if (index >= 0 && index < 4) {
+      setState(() => _currentIndex = index);
+    }
+  }
+
+  late final List<Widget> _screens = [
+    HomeScreen(onSwitchTab: _switchTab),
+    const DiseaseLibraryScreen(),
+    const FarmNotesScreen(),
+    const ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: _screens[_currentIndex],
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
@@ -49,22 +58,26 @@ class _MainBottomNavigationState extends State<MainBottomNavigation> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(Icons.home_outlined, Icons.home, 'Home', 0),
+              _buildNavItem(Icons.home_outlined, Icons.home, l10n.navHome, 0),
               _buildNavItem(
                 Icons.menu_book_outlined,
                 Icons.menu_book,
-                'Library',
+                l10n.navLibrary,
                 1,
               ),
               const SizedBox(width: 48), // Gap for Floating Scan Button
               _buildNavItem(
                 Icons.note_alt_outlined,
                 Icons.note_alt,
-                'Notes',
+                l10n.navNotes,
                 2,
               ),
-
-              _buildNavItem(Icons.person_outline, Icons.person, 'Profile', 3),
+              _buildNavItem(
+                Icons.person_outline,
+                Icons.person,
+                l10n.navProfile,
+                3,
+              ),
             ],
           ),
         ),

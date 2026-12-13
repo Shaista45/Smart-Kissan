@@ -12,6 +12,18 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   bool _agreedToTerms = false;
 
+  Future<void> _handleOAuthSignIn(String provider) async {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Connecting $provider OAuth...')),
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const MainBottomNavigation()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -20,6 +32,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: AppColors.textDark,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
+          onPressed: () => Navigator.maybePop(context),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -182,7 +198,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () {},
+                      onPressed: () => _handleOAuthSignIn('Google'),
                       icon: const Icon(
                         Icons.g_mobiledata,
                         color: Colors.red,
@@ -197,7 +213,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () {},
+                      onPressed: () => _handleOAuthSignIn('Apple'),
                       icon: const Icon(
                         Icons.apple,
                         color: Colors.black,

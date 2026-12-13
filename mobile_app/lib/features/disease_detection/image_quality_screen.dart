@@ -21,7 +21,12 @@ class ImageQualityScreen extends StatelessWidget {
         title: const Text('Image Verification'),
         backgroundColor: Colors.transparent,
         foregroundColor: AppColors.textDark,
+        iconTheme: const IconThemeData(color: AppColors.textDark),
         elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
+          onPressed: () => Navigator.maybePop(context),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),

@@ -41,6 +41,7 @@ class AuthProvider extends ChangeNotifier {
   Future<bool> login({
     required String email,
     required String password,
+    bool rememberMe = true,
   }) async {
     _isLoading = true;
     _errorMessage = null;
@@ -54,7 +55,11 @@ class AuthProvider extends ChangeNotifier {
       final token = result['token'] as String? ?? '';
       final userMap = result['user'] as Map<String, dynamic>?;
       if (token.isNotEmpty && userMap != null) {
-        await _apiService.saveSession(token: token, user: userMap);
+        await _apiService.saveSession(
+          token: token,
+          user: userMap,
+          persist: rememberMe,
+        );
         _user = User.fromJson(userMap);
         _isLoggedIn = true;
         _isGuest = false;

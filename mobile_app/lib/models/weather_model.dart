@@ -125,6 +125,130 @@ class WeatherData {
         .toList(),
   );
 
+  factory WeatherData.fromOpenMeteo(
+    Map<String, dynamic> json, {
+    String? overrideCityName,
+  }) {
+    final current = json['current'] as Map<String, dynamic>?;
+    if (current == null || current['temperature_2m'] == null) {
+      throw const FormatException('Missing current weather data from Open-Meteo');
+    }
+
+    final double temp = (current['temperature_2m'] as num).toDouble();
+    final int humidity = (current['relative_humidity_2m'] as num?)?.round() ?? 0;
+    final double windKmh = double.parse(
+      ((current['wind_speed_10m'] as num?)?.toDouble() ?? 0.0)
+          .toStringAsFixed(1),
+    );
+    final int currentCode = (current['weather_code'] as num?)?.round() ?? 0;
+    final mappedCurrent = _mapWmoCode(currentCode);
+
+    final resolvedCity = overrideCityName != null && overrideCityName.trim().isNotEmpty
+        ? overrideCityName.trim()
+        : 'Lahore, Pakistan';
+
+    final daily = json['daily'] as Map<String, dynamic>? ?? const {};
+    final times = (daily['time'] as List<dynamic>? ?? const []).cast<String>();
+    final codes = daily['weather_code'] as List<dynamic>? ?? const [];
+    final maxTemps = daily['temperature_2m_max'] as List<dynamic>? ?? const [];
+    final minTemps = daily['temperature_2m_min'] as List<dynamic>? ?? const [];
+    final rainProbs =
+        daily['precipitation_probability_max'] as List<dynamic>? ?? const [];
+
+    final int currentRainPop = rainProbs.isNotEmpty
+        ? ((rainProbs.first as num?)?.round() ?? 0)
+        : 0;
+
+    final List<DailyForecast> dailyForecasts = [];
+    final now = DateTime.now();
+
+    for (int i = 0; i < times.length && i < 5; i++) {
+      final dateKey = times[i];
+      final parsedDate = DateTime.tryParse(dateKey);
+      final dayCode = i < codes.length
+          ? ((codes[i] as num?)?.round() ?? currentCode)
+          : currentCode;
+      final mappedDay = _mapWmoCode(dayCode);
+
+      final int tMax = i < maxTemps.length && maxTemps[i] != null
+          ? (maxTemps[i] as num).round()
+          : temp.round();
+      final int tMin = i < minTemps.length && minTemps[i] != null
+          ? (minTemps[i] as num).round()
+          : temp.round();
+      final int pop = i < rainProbs.length && rainProbs[i] != null
+          ? (rainProbs[i] as num).round()
+          : 0;
+
+      dailyForecasts.add(
+        DailyForecast(
+          day: _formatDayLabel(parsedDate, now),
+          condition: mappedDay.description,
+          rainProbability: pop,
+          tempMax: tMax,
+          tempMin: tMin,
+          iconCode: mappedDay.iconCode,
+        ),
+      );
+    }
+
+    return WeatherData(
+      cityName: resolvedCity,
+      temperature: temp,
+      condition: mappedCurrent.description.toUpperCase(),
+      description: mappedCurrent.description,
+      humidity: humidity,
+      windSpeedKmh: windKmh,
+      rainProbability: currentRainPop,
+      iconCode: mappedCurrent.iconCode,
+      forecast: dailyForecasts,
+    );
+  }
+
+  static ({String description, String iconCode}) _mapWmoCode(int code) {
+    switch (code) {
+      case 0:
+        return (description: 'Clear Sky', iconCode: '01d');
+      case 1:
+        return (description: 'Mainly Clear', iconCode: '01d');
+      case 2:
+        return (description: 'Partly Cloudy', iconCode: '02d');
+      case 3:
+        return (description: 'Overcast', iconCode: '04d');
+      case 45:
+      case 48:
+        return (description: 'Fog', iconCode: '50d');
+      case 51:
+      case 53:
+      case 55:
+      case 56:
+      case 57:
+        return (description: 'Light Drizzle', iconCode: '09d');
+      case 61:
+      case 63:
+      case 65:
+      case 66:
+      case 67:
+      case 80:
+      case 81:
+      case 82:
+        return (description: 'Rain Showers', iconCode: '10d');
+      case 71:
+      case 73:
+      case 75:
+      case 77:
+      case 85:
+      case 86:
+        return (description: 'Snow', iconCode: '13d');
+      case 95:
+      case 96:
+      case 99:
+        return (description: 'Thunderstorm', iconCode: '11d');
+      default:
+        return (description: 'Clear', iconCode: '02d');
+    }
+  }
+
   factory WeatherData.fromOpenWeather(
     Map<String, dynamic> currentJson,
     Map<String, dynamic> forecastJson, {
@@ -137,13 +261,12 @@ class WeatherData {
         ? weatherList.first as Map<String, dynamic>
         : const <String, dynamic>{};
 
-    final double temp = (main['temp'] as num?)?.toDouble() ?? 28.0;
-    final int humidity = (main['humidity'] as num?)?.round() ?? 65;
-    final double windMs = (wind['speed'] as num?)?.toDouble() ?? 3.3;
+    final double temp = (main['temp'] as num?)?.toDouble() ?? 0.0;
+    final int humidity = (main['humidity'] as num?)?.round() ?? 0;
+    final double windMs = (wind['speed'] as num?)?.toDouble() ?? 0.0;
     final double windKmh = double.parse((windMs * 3.6).toStringAsFixed(1));
 
-    final String rawDesc =
-        (firstWeather['description'] as String?) ?? 'Partly Cloudy';
+    final String rawDesc = (firstWeather['description'] as String?) ?? 'Clear';
     final String condition = rawDesc.toUpperCase();
     final String description = _titleCase(rawDesc);
     final String iconCode = (firstWeather['icon'] as String?) ?? '02d';
@@ -214,7 +337,7 @@ class WeatherData {
           ? midWeatherList.first as Map<String, dynamic>
           : const <String, dynamic>{};
       final midDesc = _titleCase(
-        (midWeather['description'] as String?) ?? 'Partly Cloudy',
+        (midWeather['description'] as String?) ?? 'Clear',
       );
       final midIcon = (midWeather['icon'] as String?) ?? '02d';
 

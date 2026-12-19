@@ -293,4 +293,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String affectsCropLabel(String crop) {
     return 'Affects $crop crops';
   }
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get onboardingTitle1 => 'Detect Maize & Sorghum\nDiseases';
+
+  @override
+  String get onboardingDesc1 =>
+      'Point your camera at a crop leaf to identify diseases instantly with AI precision.';
+
+  @override
+  String get onboardingTitle2 => 'Instant Treatment &\nDisease Library';
+
+  @override
+  String get onboardingDesc2 =>
+      'Access chemical and organic remedies, prevention guides, and bilingual disease insights.';
+
+  @override
+  String get onboardingTitle3 => 'Nearby Agri-Stores &\nSmart Reminders';
+
+  @override
+  String get onboardingDesc3 =>
+      'Find trusted pesticide shops around you and stay ahead with timely spray reminders.';
+
+  @override
+  String get rememberMe => 'Remember Me';
 }

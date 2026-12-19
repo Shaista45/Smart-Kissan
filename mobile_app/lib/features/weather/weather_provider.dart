@@ -38,8 +38,10 @@ class WeatherProvider extends ChangeNotifier {
         cityName: location.cityName,
       );
       _weatherData = data;
-    } catch (e) {
-      _errorMessage = 'Unable to load weather forecast.';
+    } catch (e, stackTrace) {
+      debugPrint('[WeatherProvider] Unable to fetch live weather: $e');
+      debugPrintStack(stackTrace: stackTrace);
+      _errorMessage = 'Unable to load live weather forecast.';
       _weatherData ??= await _weatherService.loadCachedWeather();
     } finally {
       _isLoading = false;

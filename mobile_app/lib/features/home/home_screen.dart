@@ -29,6 +29,9 @@ class HomeScreen extends StatelessWidget {
     if (upper.contains('THUNDER')) {
       return 'گرج چمک کے ساتھ بارش';
     }
+    if (upper.contains('DRIZZLE')) {
+      return 'ہلکی بوندا باندی';
+    }
     if (upper.contains('RAIN') || upper.contains('SHOWER')) {
       return 'بارش';
     }
@@ -266,7 +269,8 @@ class HomeScreen extends StatelessWidget {
                                       weather.condition,
                                       isUrdu,
                                     )
-                                  : l10n.loadingLabel,
+                                  : (weatherProvider.errorMessage ??
+                                        l10n.loadingLabel),
                               style: TextStyle(
                                 fontSize: 12,
                                 color: AppColors.textMuted,

@@ -20,6 +20,9 @@ class ApiService {
   static const String _tokenKey = 'auth_jwt_token_v1';
   static const String _userKey = 'auth_user_profile_v1';
 
+  static String? _sessionToken;
+  static Map<String, dynamic>? _sessionUser;
+
   final Dio _dio;
 
   ApiService({Dio? dio})
@@ -47,11 +50,17 @@ class ApiService {
   }
 
   Future<String?> getToken() async {
+    if (_sessionToken != null && _sessionToken!.isNotEmpty) {
+      return _sessionToken;
+    }
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString(_tokenKey);
   }
 
   Future<Map<String, dynamic>?> getSavedUser() async {
+    if (_sessionUser != null) {
+      return Map<String, dynamic>.from(_sessionUser!);
+    }
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_userKey);
     if (raw == null || raw.isEmpty) return null;
@@ -79,18 +88,31 @@ class ApiService {
   Future<void> saveSession({
     required String token,
     required Map<String, dynamic> user,
+    bool persist = true,
   }) async {
+    _sessionToken = token;
+    _sessionUser = Map<String, dynamic>.from(user);
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tokenKey, token);
-    await prefs.setString(_userKey, jsonEncode(user));
+    if (persist) {
+      await prefs.setString(_tokenKey, token);
+      await prefs.setString(_userKey, jsonEncode(user));
+    } else {
+      await prefs.remove(_tokenKey);
+      await prefs.remove(_userKey);
+    }
   }
 
   Future<void> saveLocalUser(Map<String, dynamic> user) async {
+    _sessionUser = Map<String, dynamic>.from(user);
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_userKey, jsonEncode(user));
+    if (prefs.containsKey(_tokenKey)) {
+      await prefs.setString(_userKey, jsonEncode(user));
+    }
   }
 
   Future<void> clearSession() async {
+    _sessionToken = null;
+    _sessionUser = null;
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_tokenKey);
     await prefs.remove(_userKey);

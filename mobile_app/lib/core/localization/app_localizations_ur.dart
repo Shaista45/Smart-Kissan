@@ -293,4 +293,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String affectsCropLabel(String crop) {
     return '$crop کی فصلوں کو متاثر کرتی ہے';
   }
+
+  @override
+  String get skip => 'چھوڑیں';
+
+  @override
+  String get next => 'اگلا';
+
+  @override
+  String get getStarted => 'شروع کریں';
+
+  @override
+  String get onboardingTitle1 => 'مکئی اور جوار کی بیماریوں کی تشخیص';
+
+  @override
+  String get onboardingDesc1 =>
+      'فصل کے پتے پر کیمرہ رکھیں اور اے آئی کی مدد سے بیماری کی فوری اور درست تشخیص کریں۔';
+
+  @override
+  String get onboardingTitle2 => 'فوری علاج اور بیماریوں کی لائبریری';
+
+  @override
+  String get onboardingDesc2 =>
+      'کیمیائی اور نامیاتی علاج، بچاؤ کی تدابیر اور دو لسانی زرعی معلومات فوری حاصل کریں۔';
+
+  @override
+  String get onboardingTitle3 => 'قریبی زرعی اسٹورز اور اسمارٹ یاد دہانیاں';
+
+  @override
+  String get onboardingDesc3 =>
+      'اپنے قریبی مستند زرعی اسٹورز تلاش کریں اور بروقت اسپرے و آبپاشی کی یاد دہانیاں حاصل کریں۔';
+
+  @override
+  String get rememberMe => 'مجھے یاد رکھیں';
 }

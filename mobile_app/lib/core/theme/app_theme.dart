@@ -45,16 +45,62 @@ class AppTheme {
     );
 
     if (!isUrdu) {
+      final jakartaTextTheme = _buildPlusJakartaTextTheme(baseTheme.textTheme);
+      final jakartaPrimaryTextTheme = _buildPlusJakartaTextTheme(
+        baseTheme.primaryTextTheme,
+      );
+
       return baseTheme.copyWith(
+        textTheme: jakartaTextTheme,
+        primaryTextTheme: jakartaPrimaryTextTheme,
+        appBarTheme: baseTheme.appBarTheme.copyWith(
+          titleTextStyle: GoogleFonts.plusJakartaSans(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.2,
+            color: Colors.white,
+          ),
+        ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primaryOlive,
             foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(14),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            textStyle: GoogleFonts.plusJakartaSans(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
             elevation: 2,
+          ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            textStyle: GoogleFonts.plusJakartaSans(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            textStyle: GoogleFonts.plusJakartaSans(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        chipTheme: baseTheme.chipTheme.copyWith(
+          labelStyle: GoogleFonts.plusJakartaSans(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textDark,
           ),
         ),
       );
@@ -65,12 +111,20 @@ class AppTheme {
     return baseTheme.copyWith(
       textTheme: nastaliqTextTheme,
       primaryTextTheme: _buildNastaliqTextTheme(baseTheme.primaryTextTheme),
+      appBarTheme: baseTheme.appBarTheme.copyWith(
+        titleTextStyle: GoogleFonts.notoNastaliqUrdu(
+          fontSize: 18,
+          fontWeight: FontWeight.w700,
+          height: 1.95,
+          color: Colors.white,
+        ).copyWith(leadingDistribution: TextLeadingDistribution.even),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primaryOlive,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           textStyle: GoogleFonts.notoNastaliqUrdu(
@@ -84,8 +138,16 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
           ),
+          textStyle: GoogleFonts.notoNastaliqUrdu(
+            height: 1.95,
+            fontWeight: FontWeight.w700,
+          ).copyWith(leadingDistribution: TextLeadingDistribution.even),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
           textStyle: GoogleFonts.notoNastaliqUrdu(
             height: 1.95,
             fontWeight: FontWeight.w700,
@@ -108,6 +170,48 @@ class AppTheme {
         ),
       ),
     );
+  }
+
+  /// Applies [GoogleFonts.plusJakartaSansTextTheme] across all typography roles
+  /// while normalizing weights to the four bundled offline assets (w400-w700).
+  static TextTheme _buildPlusJakartaTextTheme(TextTheme base) {
+    TextStyle normalize(TextStyle? source, {FontWeight fallback = FontWeight.w400}) {
+      final int value = source?.fontWeight?.value ?? fallback.value;
+      final FontWeight resolved;
+      if (value >= 700) {
+        resolved = FontWeight.w700;
+      } else if (value >= 600) {
+        resolved = FontWeight.w600;
+      } else if (value >= 500) {
+        resolved = FontWeight.w500;
+      } else {
+        resolved = FontWeight.w400;
+      }
+      return (source ?? const TextStyle()).copyWith(
+        fontWeight: resolved,
+        fontStyle: FontStyle.normal,
+      );
+    }
+
+    final normalizedBase = TextTheme(
+      displayLarge: normalize(base.displayLarge, fallback: FontWeight.w700),
+      displayMedium: normalize(base.displayMedium, fallback: FontWeight.w700),
+      displaySmall: normalize(base.displaySmall, fallback: FontWeight.w700),
+      headlineLarge: normalize(base.headlineLarge, fallback: FontWeight.w700),
+      headlineMedium: normalize(base.headlineMedium, fallback: FontWeight.w700),
+      headlineSmall: normalize(base.headlineSmall, fallback: FontWeight.w700),
+      titleLarge: normalize(base.titleLarge, fallback: FontWeight.w700),
+      titleMedium: normalize(base.titleMedium, fallback: FontWeight.w600),
+      titleSmall: normalize(base.titleSmall, fallback: FontWeight.w600),
+      bodyLarge: normalize(base.bodyLarge),
+      bodyMedium: normalize(base.bodyMedium),
+      bodySmall: normalize(base.bodySmall),
+      labelLarge: normalize(base.labelLarge, fallback: FontWeight.w600),
+      labelMedium: normalize(base.labelMedium, fallback: FontWeight.w500),
+      labelSmall: normalize(base.labelSmall, fallback: FontWeight.w500),
+    );
+
+    return GoogleFonts.plusJakartaSansTextTheme(normalizedBase);
   }
 
   /// Normalizes all weights strictly to [FontWeight.w400] (Regular) and

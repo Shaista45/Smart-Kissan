@@ -10,6 +10,8 @@ class ApiConstants {
     return 'http://127.0.0.1:5000/api';
   }
 
+  static const String openMeteoBaseUrl = 'https://api.open-meteo.com/v1';
+
   static const String openWeatherBaseUrl =
       'https://api.openweathermap.org/data/2.5';
 

@@ -132,5 +132,15 @@
         "type": "String"
       }
     }
-  }
+  },
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "onboardingTitle1": "Detect Maize & Sorghum\nDiseases",
+  "onboardingDesc1": "Point your camera at a crop leaf to identify diseases instantly with AI precision.",
+  "onboardingTitle2": "Instant Treatment &\nDisease Library",
+  "onboardingDesc2": "Access chemical and organic remedies, prevention guides, and bilingual disease insights.",
+  "onboardingTitle3": "Nearby Agri-Stores &\nSmart Reminders",
+  "onboardingDesc3": "Find trusted pesticide shops around you and stay ahead with timely spray reminders.",
+  "rememberMe": "Remember Me"
 }

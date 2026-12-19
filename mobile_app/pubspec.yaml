@@ -77,6 +77,10 @@ flutter:
     - assets/diseases/sorghum/rust.json
     - assets/fonts/NotoNastaliqUrdu-Regular.ttf
     - assets/fonts/NotoNastaliqUrdu-Bold.ttf
+    - assets/fonts/PlusJakartaSans-Regular.ttf
+    - assets/fonts/PlusJakartaSans-Medium.ttf
+    - assets/fonts/PlusJakartaSans-SemiBold.ttf
+    - assets/fonts/PlusJakartaSans-Bold.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

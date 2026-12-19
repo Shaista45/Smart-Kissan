@@ -53,30 +53,44 @@ class _MainBottomNavigationState extends State<MainBottomNavigation> {
         shape: const CircularNotchedRectangle(),
         notchMargin: 8.0,
         color: Colors.white,
-        child: SizedBox(
-          height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 62),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _buildNavItem(Icons.home_outlined, Icons.home, l10n.navHome, 0),
-              _buildNavItem(
-                Icons.menu_book_outlined,
-                Icons.menu_book,
-                l10n.navLibrary,
-                1,
+              Expanded(
+                child: _buildNavItem(
+                  Icons.home_outlined,
+                  Icons.home,
+                  l10n.navHome,
+                  0,
+                ),
+              ),
+              Expanded(
+                child: _buildNavItem(
+                  Icons.menu_book_outlined,
+                  Icons.menu_book,
+                  l10n.navLibrary,
+                  1,
+                ),
               ),
               const SizedBox(width: 48), // Gap for Floating Scan Button
-              _buildNavItem(
-                Icons.note_alt_outlined,
-                Icons.note_alt,
-                l10n.navNotes,
-                2,
+              Expanded(
+                child: _buildNavItem(
+                  Icons.note_alt_outlined,
+                  Icons.note_alt,
+                  l10n.navNotes,
+                  2,
+                ),
               ),
-              _buildNavItem(
-                Icons.person_outline,
-                Icons.person,
-                l10n.navProfile,
-                3,
+              Expanded(
+                child: _buildNavItem(
+                  Icons.person_outline,
+                  Icons.person,
+                  l10n.navProfile,
+                  3,
+                ),
               ),
             ],
           ),
@@ -105,8 +119,12 @@ class _MainBottomNavigationState extends State<MainBottomNavigation> {
           const SizedBox(height: 2),
           Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 10.5,
+              height: 1.5,
+              leadingDistribution: TextLeadingDistribution.even,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               color: isSelected ? AppColors.primaryOlive : AppColors.textMuted,
             ),

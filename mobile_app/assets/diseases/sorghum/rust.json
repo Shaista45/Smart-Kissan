@@ -6,11 +6,18 @@
   "category": "FUNGAL",
   "severity": "MODERATE",
   "overview": "Sorghum Rust (Puccinia purpurea) is a widespread foliar fungal infection in warm, humid sorghum-growing zones. Heavy rust buildup accelerates leaf senescence, reduces fodder quality, and lowers grain weight.",
+  "overview_ur": "جوار کا زنگ گرم اور مرطوب علاقوں میں پتوں کی ایک عام پھپھوندی والی بیماری ہے ۔ زیادہ حملے کی صورت میں پتے وقت سے پہلے سوکھ جاتے ہیں، چارے کا معیار گر جاتا ہے اور دانوں کا وزن کم ہو جاتا ہے ۔",
   "symptoms": [
     "Small purple, red, or tan flecks on lower leaves that develop into raised blister-like pustules.",
     "Powdery reddish-brown uredinial pustules erupt mainly on the underside of leaves.",
     "Heavily infected leaves turn reddish-purple, dry out prematurely, and shatter.",
     "Dark brown to black telial pustules form along leaf blades near crop maturity."
+  ],
+  "symptoms_ur": [
+    "نچلے پتوں پر چھوٹے جامنی، سرخ یا بھورے نشانات بنتے ہیں جو ابھرے ہوئے آبلوں میں بدل جاتے ہیں ۔",
+    "زیادہ تر پتوں کی نچلی سطح پر سرخی مائل بھورے سفوف والے دانے پھوٹتے ہیں ۔",
+    "شدید متاثرہ پتے سرخی مائل جامنی ہو کر وقت سے پہلے خشک ہو جاتے ہیں اور ٹوٹنے لگتے ہیں ۔",
+    "فصل پکنے کے قریب پتوں کے ساتھ گہرے بھورے یا سیاہ دانے ظاہر ہوتے ہیں ۔"
   ],
   "chemical_treatment": {
     "name": "Mancozeb 75% WP or Propiconazole 25% EC",
@@ -18,15 +25,32 @@
     "schedule": "Every 12-14 Days",
     "precaution": "Maintain recommended dilution and keep livestock out of sprayed fodder fields for 14 days."
   },
+  "chemical_treatment_ur": {
+    "name": "مینکوزیب 75% ڈبلیو پی یا پروپیکونازول 25% ای سی",
+    "dosage": "2 گرام فی لیٹر پانی",
+    "schedule": "ہر 12 سے 14 دن بعد",
+    "precaution": "مقررہ مقدار کے مطابق محلول تیار کریں اور اسپرے شدہ چارے کے کھیت میں 14 دن تک مویشی نہ چرائیں ۔"
+  },
   "organic_treatment": {
     "name": "Neem Oil / Potassium Bicarbonate Bio-Spray",
     "dosage": "5ml / Liter Water",
     "schedule": "Every 7 Days",
     "precaution": "Spray evenly on the undersides of leaves in calm weather under 15 km/h wind."
   },
+  "organic_treatment_ur": {
+    "name": "نیم کا تیل یا پوٹاشیم بائی کاربونیٹ کا حیاتیاتی اسپرے",
+    "dosage": "5 ملی لیٹر فی لیٹر پانی",
+    "schedule": "ہر 7 دن بعد",
+    "precaution": "ہوا کی رفتار کم ہونے پر پتوں کی نچلی سطح پر یکساں چھڑکاؤ کریں ۔"
+  },
   "prevention": [
     "Grow rust-resistant sorghum varieties suited for Kharif season.",
     "Avoid overly dense planting and excessive nitrogen fertilization.",
     "Remove volunteer sorghum plants between cropping cycles."
+  ],
+  "preventive_measures_ur": [
+    "خریف کے موسم کے لیے موزوں اور زنگ کے خلاف مزاحم جوار کی اقسام کاشت کریں ۔",
+    "فصل کو ضرورت سے زیادہ گھنا نہ لگائیں اور نائٹروجن کھاد کے بے جا استعمال سے بچیں ۔",
+    "دو فصلوں کے درمیان خود رو اگنے والے جوار کے پودے کھیت سے نکال دیں ۔"
   ]
 }

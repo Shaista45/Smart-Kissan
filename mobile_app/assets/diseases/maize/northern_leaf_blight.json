@@ -6,11 +6,18 @@
   "category": "FUNGAL",
   "severity": "HIGH",
   "overview": "Northern Corn Leaf Blight (Exserohilum turcicum) is a major foliar fungal disease of maize in humid regions of Punjab. Moderate temperatures (18–27°C) and prolonged dew periods drive rapid lesion expansion, reducing grain fill when upper leaves are infected before silking.",
+  "overview_ur": "ناردرن لیف بلائٹ مکئی کے پتوں کی ایک شدید پھپھوندی والی بیماری ہے جو پنجاب کے مرطوب علاقوں میں زیادہ پھیلتی ہے ۔ معتدل درجہ حرارت اور شبنم کی طویل نمی اس کے پھیلاؤ کو تیز کرتی ہے جس سے دانے بننے کا عمل متاثر ہوتا ہے اور پیداوار میں نمایاں کمی آتی ہے ۔",
   "symptoms": [
     "Long, elliptical, grayish-green to tan cigar-shaped lesions (2.5 to 15 cm) running parallel to leaf veins.",
     "Lesions begin on lower canopy leaves and progress upward toward the ear leaf.",
     "Dark olive-green to black velvety spore masses appear on lesion centers during humid mornings.",
     "Severe infections merge across leaf blades, causing premature leaf death and stalk lodging."
+  ],
+  "symptoms_ur": [
+    "پتوں کی رگوں کے متوازی لمبے اور سگار کی شکل کے بھورے سبز دھبے (2.5 سے 15 سینٹی میٹر) نمودار ہوتے ہیں ۔",
+    "ابتدائی علامات نچلے پتوں پر ظاہر ہوتی ہیں اور بتدریج اوپری پتوں اور بھٹے تک پھیل جاتی ہیں ۔",
+    "مرطوب صبح کے وقت دھبوں کے درمیان گہرے زیتونی یا سیاہ رنگ کی پھپھوندی کی تہہ نظر آتی ہے ۔",
+    "شدید حملے کی صورت میں دھبے آپس میں مل کر پورے پتے کو جھلسا دیتے ہیں اور پودا گر سکتا ہے ۔"
   ],
   "chemical_treatment": {
     "name": "Mancozeb 75% WP Fungicide Spray",
@@ -18,15 +25,32 @@
     "schedule": "Every 10-14 Days",
     "precaution": "Wear protective gloves, goggles, and face mask; spray during calm early morning hours."
   },
+  "chemical_treatment_ur": {
+    "name": "مینکوزیب 75% ڈبلیو پی پھپھوندی کش اسپرے",
+    "dosage": "2 گرام فی لیٹر پانی",
+    "schedule": "ہر 10 سے 14 دن بعد",
+    "precaution": "اسپرے کے دوران دستانے، عینک اور ماسک ضرور پہنیں اور صبح کے پرسکون وقت میں چھڑکاؤ کریں ۔"
+  },
   "organic_treatment": {
     "name": "Neem Oil / Bacillus subtilis Bio-Fungicide",
     "dosage": "5ml / Liter Water",
     "schedule": "Every 7 Days",
     "precaution": "Apply early morning or late afternoon to avoid leaf scorch and protect beneficial pollinators."
   },
+  "organic_treatment_ur": {
+    "name": "نیم کا تیل یا بیسیلس سبٹیلس حیاتیاتی پھپھوندی کش",
+    "dosage": "5 ملی لیٹر فی لیٹر پانی",
+    "schedule": "ہر 7 دن بعد",
+    "precaution": "پتوں کو جھلسنے سے بچانے اور فائدہ مند کیڑوں کی حفاظت کے لیے صبح سویرے یا شام کے وقت اسپرے کریں ۔"
+  },
   "prevention": [
     "Plant resistant maize hybrids adapted to local Punjab growing conditions.",
     "Rotate maize fields for 1–2 seasons with non-host crops such as pulses or oilseeds.",
     "Plow down or remove heavily infected maize crop residue after harvest."
+  ],
+  "preventive_measures_ur": [
+    "پنجاب کے مقامی موسم کے مطابق بیماری کے خلاف مزاحمت رکھنے والی مکئی کی اقسام کاشت کریں ۔",
+    "مکئی کے بعد ایک سے دو فصلوں تک دالوں یا تیلدار اجناس کے ساتھ فصلوں کا ادل بدل کریں ۔",
+    "کٹائی کے بعد متاثرہ پودوں کی باقیات کو کھیت سے تلف کریں یا گہرا ہل چلا کر زمین میں دبا دیں ۔"
   ]
 }

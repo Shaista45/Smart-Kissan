@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_constants.dart';
+import '../authentication/auth_provider.dart';
 import 'add_note_screen.dart';
 import 'notes_provider.dart';
 
@@ -142,7 +143,7 @@ class NoteDetailScreen extends StatelessWidget {
               ),
               _buildMetadataChip(
                 Icons.person_outline,
-                'Muhammad Ali • Field A&B',
+                '${context.watch<AuthProvider>().fullName} • $displaySection',
               ),
             ],
           ),

@@ -134,6 +134,18 @@ abstract class AppLocalizations {
   /// **'Hi, Farmer 👋'**
   String get hiFarmer;
 
+  /// No description provided for @welcomeUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name} 👋'**
+  String welcomeUser(String name);
+
+  /// No description provided for @hiUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi, {name} 👋'**
+  String hiUser(String name);
+
   /// No description provided for @weatherForecast.
   ///
   /// In en, this message translates to:
@@ -145,6 +157,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Forecast'**
   String get viewForecast;
+
+  /// No description provided for @humidityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity: {percent}%'**
+  String humidityLabel(int percent);
+
+  /// No description provided for @windLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind: {speed} km/h'**
+  String windLabel(int speed);
+
+  /// No description provided for @confidencePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% Confidence'**
+  String confidencePercent(int percent);
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'LOADING...'**
+  String get loadingLabel;
 
   /// No description provided for @cropDiagnosis.
   ///
@@ -248,6 +284,36 @@ abstract class AppLocalizations {
   /// **'Sorghum'**
   String get sorghum;
 
+  /// No description provided for @noMatchingDiseases.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching diseases found.'**
+  String get noMatchingDiseases;
+
+  /// No description provided for @filterEncyclopedia.
+  ///
+  /// In en, this message translates to:
+  /// **'FILTER ENCYCLOPEDIA'**
+  String get filterEncyclopedia;
+
+  /// No description provided for @cropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get cropLabel;
+
+  /// No description provided for @severityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get severityLabel;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Filters'**
+  String get applyFilters;
+
   /// No description provided for @farmLogs.
   ///
   /// In en, this message translates to:
@@ -259,6 +325,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search notes...'**
   String get searchNotesHint;
+
+  /// No description provided for @noMatchingNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching farm notes.'**
+  String get noMatchingNotes;
 
   /// No description provided for @scanHistoryTitle.
   ///
@@ -325,6 +397,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign Out'**
   String get signOut;
+
+  /// No description provided for @signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to sign out?'**
+  String get signOutConfirm;
+
+  /// No description provided for @cancelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelLabel;
 
   /// No description provided for @languageTitle.
   ///
@@ -422,6 +506,18 @@ abstract class AppLocalizations {
   /// **'TOMORROW'**
   String get tomorrow;
 
+  /// No description provided for @noRemindersToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders for today.'**
+  String get noRemindersToday;
+
+  /// No description provided for @noRemindersTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders for tomorrow.'**
+  String get noRemindersTomorrow;
+
   /// No description provided for @editProfile.
   ///
   /// In en, this message translates to:
@@ -433,6 +529,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save Changes'**
   String get saveChanges;
+
+  /// No description provided for @diseaseDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'DISEASE DETAIL'**
+  String get diseaseDetailTitle;
+
+  /// No description provided for @infectedLeafBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'INFECTED LEAF SYMPTOM IMAGE'**
+  String get infectedLeafBanner;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'OVERVIEW'**
+  String get overview;
+
+  /// No description provided for @identificationAndSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'IDENTIFICATION & SYMPTOMS'**
+  String get identificationAndSymptoms;
+
+  /// No description provided for @recommendedManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'RECOMMENDED MANAGEMENT'**
+  String get recommendedManagement;
+
+  /// No description provided for @chemicalTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'CHEMICAL TREATMENT'**
+  String get chemicalTreatment;
+
+  /// No description provided for @organicTreatment.
+  ///
+  /// In en, this message translates to:
+  /// **'ORGANIC TREATMENT'**
+  String get organicTreatment;
+
+  /// No description provided for @preventionAndHygiene.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVENTION & FIELD HYGIENE'**
+  String get preventionAndHygiene;
+
+  /// No description provided for @dosageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'DOSAGE'**
+  String get dosageLabel;
+
+  /// No description provided for @scheduleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SCHEDULE'**
+  String get scheduleLabel;
+
+  /// No description provided for @precautionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PRECAUTION'**
+  String get precautionLabel;
+
+  /// No description provided for @high.
+  ///
+  /// In en, this message translates to:
+  /// **'HIGH'**
+  String get high;
+
+  /// No description provided for @medium.
+  ///
+  /// In en, this message translates to:
+  /// **'MEDIUM'**
+  String get medium;
+
+  /// No description provided for @moderate.
+  ///
+  /// In en, this message translates to:
+  /// **'MODERATE'**
+  String get moderate;
+
+  /// No description provided for @low.
+  ///
+  /// In en, this message translates to:
+  /// **'LOW'**
+  String get low;
+
+  /// No description provided for @maizeUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'MAIZE'**
+  String get maizeUpper;
+
+  /// No description provided for @sorghumUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'SORGHUM'**
+  String get sorghumUpper;
+
+  /// No description provided for @fungal.
+  ///
+  /// In en, this message translates to:
+  /// **'FUNGAL'**
+  String get fungal;
+
+  /// No description provided for @affectsCropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Affects {crop} crops'**
+  String affectsCropLabel(String crop);
 }
 
 class _AppLocalizationsDelegate

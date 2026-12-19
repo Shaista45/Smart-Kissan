@@ -27,10 +27,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hiFarmer => 'Hi, Farmer 👋';
 
   @override
+  String welcomeUser(String name) {
+    return 'Hi, $name 👋';
+  }
+
+  @override
+  String hiUser(String name) {
+    return 'Hi, $name 👋';
+  }
+
+  @override
   String get weatherForecast => 'WEATHER FORECAST';
 
   @override
   String get viewForecast => 'View Forecast';
+
+  @override
+  String humidityLabel(int percent) {
+    return 'Humidity: $percent%';
+  }
+
+  @override
+  String windLabel(int speed) {
+    return 'Wind: $speed km/h';
+  }
+
+  @override
+  String confidencePercent(int percent) {
+    return '$percent% Confidence';
+  }
+
+  @override
+  String get loadingLabel => 'LOADING...';
 
   @override
   String get cropDiagnosis => 'Crop Diagnosis';
@@ -85,10 +113,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sorghum => 'Sorghum';
 
   @override
+  String get noMatchingDiseases => 'No matching diseases found.';
+
+  @override
+  String get filterEncyclopedia => 'FILTER ENCYCLOPEDIA';
+
+  @override
+  String get cropLabel => 'Crop';
+
+  @override
+  String get severityLabel => 'Severity';
+
+  @override
+  String get applyFilters => 'Apply Filters';
+
+  @override
   String get farmLogs => 'Farm Logs';
 
   @override
   String get searchNotesHint => 'Search notes...';
+
+  @override
+  String get noMatchingNotes => 'No matching farm notes.';
 
   @override
   String get scanHistoryTitle => 'Scan History';
@@ -122,6 +168,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign Out';
+
+  @override
+  String get signOutConfirm => 'Are you sure you want to sign out?';
+
+  @override
+  String get cancelLabel => 'Cancel';
 
   @override
   String get languageTitle => 'Language';
@@ -172,8 +224,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tomorrow => 'TOMORROW';
 
   @override
+  String get noRemindersToday => 'No reminders for today.';
+
+  @override
+  String get noRemindersTomorrow => 'No reminders for tomorrow.';
+
+  @override
   String get editProfile => 'Edit Profile';
 
   @override
   String get saveChanges => 'Save Changes';
+
+  @override
+  String get diseaseDetailTitle => 'DISEASE DETAIL';
+
+  @override
+  String get infectedLeafBanner => 'INFECTED LEAF SYMPTOM IMAGE';
+
+  @override
+  String get overview => 'OVERVIEW';
+
+  @override
+  String get identificationAndSymptoms => 'IDENTIFICATION & SYMPTOMS';
+
+  @override
+  String get recommendedManagement => 'RECOMMENDED MANAGEMENT';
+
+  @override
+  String get chemicalTreatment => 'CHEMICAL TREATMENT';
+
+  @override
+  String get organicTreatment => 'ORGANIC TREATMENT';
+
+  @override
+  String get preventionAndHygiene => 'PREVENTION & FIELD HYGIENE';
+
+  @override
+  String get dosageLabel => 'DOSAGE';
+
+  @override
+  String get scheduleLabel => 'SCHEDULE';
+
+  @override
+  String get precautionLabel => 'PRECAUTION';
+
+  @override
+  String get high => 'HIGH';
+
+  @override
+  String get medium => 'MEDIUM';
+
+  @override
+  String get moderate => 'MODERATE';
+
+  @override
+  String get low => 'LOW';
+
+  @override
+  String get maizeUpper => 'MAIZE';
+
+  @override
+  String get sorghumUpper => 'SORGHUM';
+
+  @override
+  String get fungal => 'FUNGAL';
+
+  @override
+  String affectsCropLabel(String crop) {
+    return 'Affects $crop crops';
+  }
 }

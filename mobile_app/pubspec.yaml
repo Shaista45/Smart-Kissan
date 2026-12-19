@@ -45,6 +45,7 @@ dependencies:
   geocoding: ^5.0.1
   google_maps_flutter: ^2.18.1
   url_launcher: ^6.3.3
+  google_fonts: ^8.2.1
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +75,8 @@ flutter:
     - assets/diseases/maize/common_rust.json
     - assets/diseases/sorghum/anthracnose_red_rot.json
     - assets/diseases/sorghum/rust.json
+    - assets/fonts/NotoNastaliqUrdu-Regular.ttf
+    - assets/fonts/NotoNastaliqUrdu-Bold.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -6,11 +6,18 @@
   "category": "FUNGAL",
   "severity": "MODERATE",
   "overview": "Common Maize Rust (Puccinia sorghi) is an airborne fungal disease favored by cool-to-warm nights and high relative humidity. Wind-borne spores spread across neighboring maize stands during vegetative and tasseling stages.",
+  "overview_ur": "مکئی کا عام زنگ ہوا کے ذریعے پھیلنے والی پھپھوندی کی بیماری ہے جو معتدل راتوں اور زیادہ نمی میں تیزی سے بڑھتی ہے ۔ ہوا کے ساتھ اڑنے والے جراثیم فصل کی بڑھوتری اور سٹے نکلنے کے مرحلے پر قریبی کھیتوں میں پھیل جاتے ہیں ۔",
   "symptoms": [
     "Small, oval-to-elongated cinnamon-brown powdery pustules (uredinia) on both upper and lower leaf surfaces.",
     "Pustules rupture the leaf epidermis and release dusty rust-colored spores when touched.",
     "Chlorotic yellow halos form around dense clusters of pustules as leaf tissue weakens.",
     "Pustules darken to brownish-black later in the season as teliospores mature."
+  ],
+  "symptoms_ur": [
+    "پتوں کی اوپری اور نچلی دونوں سطحوں پر دارچینی جیسے بھورے رنگ کے چھوٹے ابھار اور سفوف نما دانے بنتے ہیں ۔",
+    "دانے پھٹنے پر ہاتھ لگانے سے زنگ آلود بھورا سفوف باہر نکلتا ہے ۔",
+    "زیادہ متاثرہ حصوں کے گرد زرد رنگ کے حلقے بن جاتے ہیں جس سے پتا کمزور پڑ جاتا ہے ۔",
+    "فصل پکنے کے قریب یہ ابھار گہرے بھورے یا سیاہ رنگ میں تبدیل ہو جاتے ہیں ۔"
   ],
   "chemical_treatment": {
     "name": "Mancozeb 75% WP or Azoxystrobin + Tebuconazole",
@@ -18,15 +25,32 @@
     "schedule": "Every 10-14 Days",
     "precaution": "Avoid spraying before heavy rain; observe a 14-day pre-harvest interval."
   },
+  "chemical_treatment_ur": {
+    "name": "مینکوزیب 75% ڈبلیو پی یا ایزوکسی اسٹروبن مع ٹیبوکونازول",
+    "dosage": "2 گرام فی لیٹر پانی",
+    "schedule": "ہر 10 سے 14 دن بعد",
+    "precaution": "تیز بارش سے پہلے اسپرے نہ کریں اور کٹائی سے کم از کم 14 دن پہلے چھڑکاؤ بند کر دیں ۔"
+  },
   "organic_treatment": {
     "name": "Wettable Sulfur / Neem Oil Spray",
     "dosage": "3g / Liter Water",
     "schedule": "Every 7-10 Days",
     "precaution": "Do not apply sulfur when daytime temperatures exceed 32°C to prevent foliar burn."
   },
+  "organic_treatment_ur": {
+    "name": "ویٹ ایبل سلفر یا نیم کے تیل کا اسپرے",
+    "dosage": "3 گرام فی لیٹر پانی",
+    "schedule": "ہر 7 سے 10 دن بعد",
+    "precaution": "اگر دن کا درجہ حرارت 32 ڈگری سینٹی گریڈ سے زیادہ ہو تو پتے جھلسنے سے بچانے کے لیے سلفر استعمال نہ کریں ۔"
+  },
   "prevention": [
     "Select rust-tolerant maize cultivars and sow uniformly to avoid late-planted bridge crops.",
     "Scout fields weekly after morning dew or monsoon showers.",
     "Maintain balanced potassium and nitrogen nutrition to reduce canopy stress."
+  ],
+  "preventive_measures_ur": [
+    "زنگ کے خلاف مزاحمت رکھنے والی مکئی کی اقسام منتخب کریں اور بروقت بوائی مکمل کریں ۔",
+    "صبح کی شبنم یا مون سون بارشوں کے بعد ہر ہفتے کھیت کا معائنہ کریں ۔",
+    "پودوں کو مضبوط رکھنے کے لیے نائٹروجن اور پوٹاش کھاد کا متوازن استعمال کریں ۔"
   ]
 }

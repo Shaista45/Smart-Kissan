@@ -73,9 +73,9 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'FILTER ENCYCLOPEDIA',
-                    style: TextStyle(
+                  Text(
+                    l10n.filterEncyclopedia,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.6,
@@ -83,9 +83,12 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Crop',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  Text(
+                    l10n.cropLabel,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -107,9 +110,12 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
                     }).toList(),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Severity',
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  Text(
+                    l10n.severityLabel,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
@@ -135,7 +141,7 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(sheetContext),
-                      child: const Text('Apply Filters'),
+                      child: Text(l10n.applyFilters),
                     ),
                   ),
                 ],
@@ -226,18 +232,22 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
               ),
               const SizedBox(height: 16),
               if (filtered.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 32),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 32),
                   child: Center(
                     child: Text(
-                      'No matching diseases found.',
-                      style: TextStyle(color: AppColors.textMuted),
+                      l10n.noMatchingDiseases,
+                      style: const TextStyle(color: AppColors.textMuted),
                     ),
                   ),
                 )
               else
                 ...filtered.map(
-                  (entry) => _buildDiseaseCard(entry, isUrdu: isUrdu),
+                  (entry) => _buildDiseaseCard(
+                    entry,
+                    l10n: l10n,
+                    isUrdu: isUrdu,
+                  ),
                 ),
             ],
           );
@@ -262,11 +272,49 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
     );
   }
 
-  Widget _buildDiseaseCard(DiseaseEntry entry, {required bool isUrdu}) {
-    final displayTitle = isUrdu ? entry.nameUr : entry.name;
+  String _localizedCategory(String raw, AppLocalizations l10n) {
+    if (raw.toUpperCase() == 'FUNGAL') return l10n.fungal;
+    return raw;
+  }
+
+  String _localizedCropUpper(String raw, AppLocalizations l10n) {
+    switch (raw.toUpperCase()) {
+      case 'MAIZE':
+        return l10n.maizeUpper;
+      case 'SORGHUM':
+        return l10n.sorghumUpper;
+      default:
+        return raw.toUpperCase();
+    }
+  }
+
+  String _localizedSeverity(String raw, AppLocalizations l10n) {
+    switch (raw.toUpperCase()) {
+      case 'HIGH':
+        return l10n.high;
+      case 'MEDIUM':
+        return l10n.medium;
+      case 'MODERATE':
+        return l10n.moderate;
+      case 'LOW':
+        return l10n.low;
+      default:
+        return raw;
+    }
+  }
+
+  Widget _buildDiseaseCard(
+    DiseaseEntry entry, {
+    required AppLocalizations l10n,
+    required bool isUrdu,
+  }) {
+    final displayTitle = entry.displayName(isUrdu);
+    final localizedCrop = entry.crop.toLowerCase() == 'maize'
+        ? l10n.maize
+        : l10n.sorghum;
     final subtitle = isUrdu
-        ? '${entry.name} • ${entry.crop}'
-        : 'Affects ${entry.crop} crops';
+        ? '${entry.name} • $localizedCrop'
+        : l10n.affectsCropLabel(localizedCrop);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -282,6 +330,7 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
             context,
             MaterialPageRoute(
               builder: (_) => DiseaseDetailsScreen(
+                disease: entry,
                 title: entry.name,
                 subtitle: subtitle,
                 cropTag: entry.crop.toUpperCase(),
@@ -335,13 +384,13 @@ class _DiseaseLibraryScreenState extends State<DiseaseLibraryScreen> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Row(
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
                       children: [
-                        _buildTag(entry.category),
-                        const SizedBox(width: 6),
-                        _buildTag(entry.crop.toUpperCase()),
-                        const SizedBox(width: 6),
-                        _buildTag(entry.severity),
+                        _buildTag(_localizedCategory(entry.category, l10n)),
+                        _buildTag(_localizedCropUpper(entry.crop, l10n)),
+                        _buildTag(_localizedSeverity(entry.severity, l10n)),
                       ],
                     ),
                   ],

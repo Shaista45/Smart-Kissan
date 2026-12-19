@@ -56,11 +56,14 @@ class RemindersScreen extends StatelessWidget {
           _buildGroupHeader(l10n.today),
           const SizedBox(height: 10),
           if (todayTasks.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                'No reminders for today.',
-                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                l10n.noRemindersToday,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textMuted,
+                ),
               ),
             )
           else
@@ -69,11 +72,14 @@ class RemindersScreen extends StatelessWidget {
           _buildGroupHeader(l10n.tomorrow),
           const SizedBox(height: 10),
           if (tomorrowTasks.isEmpty)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                'No reminders for tomorrow.',
-                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                l10n.noRemindersTomorrow,
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: AppColors.textMuted,
+                ),
               ),
             )
           else

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/localization/app_localizations.dart';
@@ -205,21 +206,51 @@ class _LanguageScreenState extends State<LanguageScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      option.title,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                    if (option.code == 'ur')
+                      Text.rich(
+                        TextSpan(
+                          text: 'Urdu ',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textDark,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'اردو',
+                              style: GoogleFonts.notoNastaliqUrdu(
+                                height: 1.8,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textDark,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Text(
+                        option.title,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textDark,
+                        ),
                       ),
-                    ),
                     const SizedBox(height: 3),
                     Text(
                       option.subtitle,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textMuted,
-                      ),
+                      style: option.code == 'ur'
+                          ? GoogleFonts.notoNastaliqUrdu(
+                              height: 1.8,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              color: AppColors.textMuted,
+                            )
+                          : const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                            ),
                     ),
                   ],
                 ),

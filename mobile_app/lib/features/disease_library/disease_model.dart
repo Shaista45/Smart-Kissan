@@ -30,10 +30,15 @@ class DiseaseEntry {
   final String category;
   final String severity;
   final String overview;
+  final String overviewUr;
   final List<String> symptoms;
+  final List<String> symptomsUr;
   final TreatmentInfo chemicalTreatment;
+  final TreatmentInfo? chemicalTreatmentUr;
   final TreatmentInfo organicTreatment;
+  final TreatmentInfo? organicTreatmentUr;
   final List<String> prevention;
+  final List<String> preventiveMeasuresUr;
 
   const DiseaseEntry({
     required this.id,
@@ -43,28 +48,74 @@ class DiseaseEntry {
     required this.category,
     required this.severity,
     required this.overview,
+    this.overviewUr = '',
     required this.symptoms,
+    this.symptomsUr = const [],
     required this.chemicalTreatment,
+    this.chemicalTreatmentUr,
     required this.organicTreatment,
+    this.organicTreatmentUr,
     required this.prevention,
+    this.preventiveMeasuresUr = const [],
   });
+
+  String displayName(bool isUrdu) =>
+      (isUrdu && nameUr.isNotEmpty) ? nameUr : name;
+
+  String displayOverview(bool isUrdu) =>
+      (isUrdu && overviewUr.isNotEmpty) ? overviewUr : overview;
+
+  List<String> displaySymptoms(bool isUrdu) =>
+      (isUrdu && symptomsUr.isNotEmpty) ? symptomsUr : symptoms;
+
+  TreatmentInfo displayChemicalTreatment(bool isUrdu) =>
+      (isUrdu && chemicalTreatmentUr != null)
+          ? chemicalTreatmentUr!
+          : chemicalTreatment;
+
+  TreatmentInfo displayOrganicTreatment(bool isUrdu) =>
+      (isUrdu && organicTreatmentUr != null)
+          ? organicTreatmentUr!
+          : organicTreatment;
+
+  List<String> displayPrevention(bool isUrdu) =>
+      (isUrdu && preventiveMeasuresUr.isNotEmpty)
+          ? preventiveMeasuresUr
+          : prevention;
 
   factory DiseaseEntry.fromJson(Map<String, dynamic> json) => DiseaseEntry(
     id: json['id'] as String,
     name: json['name'] as String,
-    nameUr: json['name_ur'] as String,
+    nameUr: (json['name_ur'] as String?) ?? '',
     crop: json['crop'] as String,
     category: json['category'] as String,
     severity: json['severity'] as String,
     overview: json['overview'] as String,
+    overviewUr: (json['overview_ur'] as String?) ?? '',
     symptoms: List<String>.from(json['symptoms'] as List<dynamic>),
+    symptomsUr: List<String>.from(
+      json['symptoms_ur'] as List<dynamic>? ?? const [],
+    ),
     chemicalTreatment: TreatmentInfo.fromJson(
       json['chemical_treatment'] as Map<String, dynamic>,
     ),
+    chemicalTreatmentUr: json['chemical_treatment_ur'] is Map<String, dynamic>
+        ? TreatmentInfo.fromJson(
+            json['chemical_treatment_ur'] as Map<String, dynamic>,
+          )
+        : null,
     organicTreatment: TreatmentInfo.fromJson(
       json['organic_treatment'] as Map<String, dynamic>,
     ),
+    organicTreatmentUr: json['organic_treatment_ur'] is Map<String, dynamic>
+        ? TreatmentInfo.fromJson(
+            json['organic_treatment_ur'] as Map<String, dynamic>,
+          )
+        : null,
     prevention: List<String>.from(json['prevention'] as List<dynamic>),
+    preventiveMeasuresUr: List<String>.from(
+      json['preventive_measures_ur'] as List<dynamic>? ?? const [],
+    ),
   );
 }
 

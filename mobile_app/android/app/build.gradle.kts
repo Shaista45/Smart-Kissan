@@ -28,6 +28,17 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        val secretsFile = rootProject.file("../../secrets.json")
+        var mapsApiKey = "YOUR_GOOGLE_MAPS_API_KEY"
+        if (secretsFile.exists()) {
+            val parsed = groovy.json.JsonSlurper().parse(secretsFile) as? Map<*, *>
+            val key = parsed?.get("GOOGLE_MAPS_API_KEY") as? String
+            if (!key.isNullOrBlank()) {
+                mapsApiKey = key
+            }
+        }
+        manifestPlaceholders["GOOGLE_MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {

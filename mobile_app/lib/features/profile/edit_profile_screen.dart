@@ -1,8 +1,11 @@
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/localization/app_localizations.dart';
+import '../authentication/auth_provider.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -12,23 +15,30 @@ class EditProfileScreen extends StatefulWidget {
 }
 
 class _EditProfileScreenState extends State<EditProfileScreen> {
-  final TextEditingController _nameController = TextEditingController(
-    text: 'Muhammad Ali',
-  );
-  final TextEditingController _emailController = TextEditingController(
-    text: 'm.ali@example.com',
-  );
-  final TextEditingController _locationController = TextEditingController(
-    text: 'Lahore, Pakistan',
-  );
+  late final TextEditingController _nameController;
+  late final TextEditingController _nameUrController;
+  late final TextEditingController _emailController;
+  late final TextEditingController _locationController;
 
-  final List<String> _crops = ['Maize', 'Sorghum'];
+  late final List<String> _crops;
   final ImagePicker _picker = ImagePicker();
   Uint8List? _avatarBytes;
 
   @override
+  void initState() {
+    super.initState();
+    final auth = context.read<AuthProvider>();
+    _nameController = TextEditingController(text: auth.fullName);
+    _nameUrController = TextEditingController(text: auth.fullNameUr);
+    _emailController = TextEditingController(text: auth.email);
+    _locationController = TextEditingController(text: auth.location);
+    _crops = List<String>.from(auth.primaryCrops);
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
+    _nameUrController.dispose();
     _emailController.dispose();
     _locationController.dispose();
     super.dispose();
@@ -152,11 +162,51 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           const SizedBox(height: 8),
           _buildTextField(_nameController),
           const SizedBox(height: 18),
+          _buildFieldLabel('NAME IN URDU (اردو نام)'),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _nameUrController,
+            textDirection: TextDirection.rtl,
+            style: GoogleFonts.notoNastaliqUrdu(
+              color: AppColors.textDark,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              height: 1.85,
+            ),
+            decoration: InputDecoration(
+              hintText: 'مثلاً شائستہ نورین',
+              hintTextDirection: TextDirection.rtl,
+              hintStyle: GoogleFonts.notoNastaliqUrdu(
+                color: AppColors.textMuted,
+                fontSize: 13,
+                height: 1.85,
+              ),
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: Colors.grey.shade200),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: const BorderSide(
+                  color: AppColors.primaryOlive,
+                  width: 1.5,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
           _buildFieldLabel('EMAIL ADDRESS'),
           const SizedBox(height: 8),
           _buildTextField(
             _emailController,
             keyboardType: TextInputType.emailAddress,
+            textDirection: TextDirection.ltr,
           ),
           const SizedBox(height: 18),
           _buildFieldLabel('LOCATION'),
@@ -200,7 +250,18 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
-              onPressed: () => Navigator.maybePop(context),
+              onPressed: () async {
+                await context.read<AuthProvider>().updateProfile(
+                  fullName: _nameController.text,
+                  fullNameUr: _nameUrController.text,
+                  email: _emailController.text,
+                  location: _locationController.text,
+                  primaryCrops: _crops,
+                );
+                if (context.mounted) {
+                  Navigator.maybePop(context);
+                }
+              },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.textDark,
                 foregroundColor: Colors.white,
@@ -238,10 +299,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget _buildTextField(
     TextEditingController controller, {
     TextInputType? keyboardType,
+    TextDirection? textDirection,
   }) {
     return TextField(
       controller: controller,
       keyboardType: keyboardType,
+      textDirection: textDirection,
       style: const TextStyle(
         color: AppColors.textDark,
         fontSize: 14,

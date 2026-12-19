@@ -27,10 +27,38 @@ class AppLocalizationsUr extends AppLocalizations {
   String get hiFarmer => 'السلام علیکم، کسان 👋';
 
   @override
+  String welcomeUser(String name) {
+    return 'خوش آمدید، $name 👋';
+  }
+
+  @override
+  String hiUser(String name) {
+    return 'السلام علیکم، $name 👋';
+  }
+
+  @override
   String get weatherForecast => 'موسم کی پیشن گوئی';
 
   @override
   String get viewForecast => 'تفصیل دیکھیں';
+
+  @override
+  String humidityLabel(int percent) {
+    return 'نمی: $percent%';
+  }
+
+  @override
+  String windLabel(int speed) {
+    return 'ہوا: $speed کلومیٹر/گھنٹہ';
+  }
+
+  @override
+  String confidencePercent(int percent) {
+    return '$percent% اعتماد';
+  }
+
+  @override
+  String get loadingLabel => 'لوڈ ہو رہا ہے...';
 
   @override
   String get cropDiagnosis => 'فصل کی تشخیص';
@@ -85,10 +113,28 @@ class AppLocalizationsUr extends AppLocalizations {
   String get sorghum => 'جوار';
 
   @override
+  String get noMatchingDiseases => 'کوئی بیماری نہیں ملی۔';
+
+  @override
+  String get filterEncyclopedia => 'انسائیکلوپیڈیا فلٹر';
+
+  @override
+  String get cropLabel => 'فصل';
+
+  @override
+  String get severityLabel => 'شدت';
+
+  @override
+  String get applyFilters => 'فلٹر لاگو کریں';
+
+  @override
   String get farmLogs => 'فارم لاگز';
 
   @override
   String get searchNotesHint => 'نوٹس تلاش کریں...';
+
+  @override
+  String get noMatchingNotes => 'کوئی فارم نوٹ نہیں ملا۔';
 
   @override
   String get scanHistoryTitle => 'اسکین کی تاریخ';
@@ -122,6 +168,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get signOut => 'لاگ آؤٹ';
+
+  @override
+  String get signOutConfirm => 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟';
+
+  @override
+  String get cancelLabel => 'منسوخ کریں';
 
   @override
   String get languageTitle => 'زبان';
@@ -172,8 +224,73 @@ class AppLocalizationsUr extends AppLocalizations {
   String get tomorrow => 'کل';
 
   @override
+  String get noRemindersToday => 'آج کے لیے کوئی یاد دہانی نہیں ہے۔';
+
+  @override
+  String get noRemindersTomorrow => 'کل کے لیے کوئی یاد دہانی نہیں ہے۔';
+
+  @override
   String get editProfile => 'پروفائل میں ترمیم';
 
   @override
   String get saveChanges => 'تبدیلیاں محفوظ کریں';
+
+  @override
+  String get diseaseDetailTitle => 'بیماری کی تفصیل';
+
+  @override
+  String get infectedLeafBanner => 'متاثرہ پتے کی علامات کی تصویر';
+
+  @override
+  String get overview => 'جائزہ';
+
+  @override
+  String get identificationAndSymptoms => 'شناخت اور علامات';
+
+  @override
+  String get recommendedManagement => 'تجویز کردہ تدارک';
+
+  @override
+  String get chemicalTreatment => 'کیمیائی علاج';
+
+  @override
+  String get organicTreatment => 'نامیاتی علاج';
+
+  @override
+  String get preventionAndHygiene => 'بچاؤ اور کھیت کی صفائی';
+
+  @override
+  String get dosageLabel => 'خوراک';
+
+  @override
+  String get scheduleLabel => 'شیڈول';
+
+  @override
+  String get precautionLabel => 'احتیاط';
+
+  @override
+  String get high => 'زیادہ';
+
+  @override
+  String get medium => 'درمیانہ';
+
+  @override
+  String get moderate => 'درمیانہ';
+
+  @override
+  String get low => 'کم';
+
+  @override
+  String get maizeUpper => 'مکئی';
+
+  @override
+  String get sorghumUpper => 'جوار';
+
+  @override
+  String get fungal => 'پھپھوندی';
+
+  @override
+  String affectsCropLabel(String crop) {
+    return '$crop کی فصلوں کو متاثر کرتی ہے';
+  }
 }

@@ -69,12 +69,12 @@ class _FarmNotesScreenState extends State<FarmNotesScreen> {
           ),
           const SizedBox(height: 16),
           if (notes.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 32),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 32),
               child: Center(
                 child: Text(
-                  'No matching farm notes.',
-                  style: TextStyle(color: AppColors.textMuted),
+                  l10n.noMatchingNotes,
+                  style: const TextStyle(color: AppColors.textMuted),
                 ),
               ),
             )

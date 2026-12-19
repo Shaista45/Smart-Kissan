@@ -1,16 +1,23 @@
 {
   "id": "sorghum_anthracnose_red_rot",
-  "name": "Anthracnose / Red Rot",
+  "name": "Anthracnose & Red Rot",
   "name_ur": "اینتھراکنوز / ریڈ راٹ",
   "crop": "Sorghum",
   "category": "FUNGAL",
   "severity": "HIGH",
   "overview": "Sorghum Anthracnose and Red Rot (Colletotrichum sublineola) infects leaves, stalks, and panicles under warm, rainy conditions. Stalk red rot disrupts water and nutrient transport, leading to broken stalks and shriveled grain.",
+  "overview_ur": "جوار کا اینتھراکنوز اور ریڈ راٹ گرم اور برسات کے موسم میں پتوں، تنوں اور سٹوں کو متاثر کرتا ہے ۔ تنے کی سرخی پانی اور خوراک کی ترسیل روک دیتی ہے جس سے تنا ٹوٹ جاتا ہے اور دانے سکڑ جاتے ہیں ۔",
   "symptoms": [
-    "Small circular to elliptical spots with tan centers and reddish-purple to dark borders on leaves.",
+    "Small circular to elliptical spots with tan centers and reddish-purple borders on leaves.",
     "Tiny black fruiting bodies (acervuli) with hair-like setae visible at the center of older spots.",
     "Reddish discoloration along leaf midribs and internal stalk pith when split lengthwise.",
     "Premature lodging, unfilled panicles, and blackened grain heads in late infections."
+  ],
+  "symptoms_ur": [
+    "پتوں پر گول یا بیضوی دھبے بنتے ہیں جن کا درمیان ہلکا بھورا اور کنارے سرخ جامنی ہوتے ہیں ۔",
+    "پرانے دھبوں کے مرکز میں باریک سیاہ نقطے اور بالوں نما ریشے نظر آتے ہیں ۔",
+    "پتے کی درمیانی رگ اور تنے کو لمبائی میں کاٹنے پر اندرونی گودا سرخ رنگ کا دکھائی دیتا ہے ۔",
+    "شدید حملے میں تنے گر جاتے ہیں، سٹے خالی رہ جاتے ہیں اور دانے سیاہ پڑ سکتے ہیں ۔"
   ],
   "chemical_treatment": {
     "name": "Mancozeb 75% WP or Carbendazim 50% WP",
@@ -18,15 +25,32 @@
     "schedule": "Every 10-12 Days",
     "precaution": "Use gloves and respiratory protection; ensure thorough coverage of midribs and upper canopy."
   },
+  "chemical_treatment_ur": {
+    "name": "مینکوزیب 75% ڈبلیو پی یا کاربینڈازم 50% ڈبلیو پی",
+    "dosage": "2 گرام فی لیٹر پانی",
+    "schedule": "ہر 10 سے 12 دن بعد",
+    "precaution": "اسپرے کرتے وقت دستانے اور ماسک پہنیں اور پتوں کی درمیانی رگ و اوپری حصوں کو اچھی طرح بھگوئیں ۔"
+  },
   "organic_treatment": {
     "name": "Trichoderma viride / Neem Kernel Extract",
     "dosage": "5ml / Liter Water",
     "schedule": "Every 7 Days",
     "precaution": "Store bio-inputs away from direct sunlight and apply during cool evening hours."
   },
+  "organic_treatment_ur": {
+    "name": "ٹرائیکوڈرما ویریڈی یا نیم کی گٹھلی کا عرق",
+    "dosage": "5 ملی لیٹر فی لیٹر پانی",
+    "schedule": "ہر 7 دن بعد",
+    "precaution": "حیاتیاتی محلول کو براہ راست دھوپ سے دور رکھیں اور شام کے ٹھنڈے وقت میں اسپرے کریں ۔"
+  },
   "prevention": [
     "Use certified disease-free sorghum seed treated before planting.",
     "Rotate sorghum with non-cereal crops and control Johnsongrass reservoir weeds.",
     "Deep-incorporate infected stalks and stubble immediately after harvest."
+  ],
+  "preventive_measures_ur": [
+    "بوائی سے پہلے مصدقہ اور بیماری سے پاک جوار کا بیج زہر آلود کر کے کاشت کریں ۔",
+    "جوار کے بعد غیر اناج والی فصلوں سے ادل بدل کریں اور کھیت سے جنگلی جڑی بوٹیاں تلف کریں ۔",
+    "کٹائی کے فوراً بعد متاثرہ ڈنٹھل اور باقیات کو زمین میں گہرا دبا دیں ۔"
   ]
 }

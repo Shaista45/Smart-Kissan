@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/localization/app_localizations.dart';
 import '../../core/localization/locale_provider.dart';
+import '../../core/utils/urdu_display_helper.dart';
+import '../authentication/auth_provider.dart';
 import '../authentication/login_screen.dart';
 import '../reminders/reminders_screen.dart';
 import '../scan_history/scan_history_screen.dart';
@@ -13,27 +15,32 @@ import 'settings_screen.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  Future<void> _confirmSignOut(BuildContext context) async {
+  Future<void> _confirmSignOut(
+    BuildContext context,
+    AppLocalizations l10n,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Sign Out'),
-        content: const Text('Are you sure you want to sign out?'),
+        title: Text(l10n.signOut),
+        content: Text(l10n.signOutConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancelLabel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Sign Out'),
+            child: Text(l10n.signOut),
           ),
         ],
       ),
     );
 
     if (confirmed == true && context.mounted) {
+      await context.read<AuthProvider>().signOut();
+      if (!context.mounted) return;
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(builder: (_) => const LoginScreen()),
@@ -46,6 +53,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isUrdu = context.watch<LocaleProvider>().isUrdu;
+    final authProvider = context.watch<AuthProvider>();
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
@@ -63,10 +71,10 @@ class ProfileScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          const Center(
+          Center(
             child: Column(
               children: [
-                CircleAvatar(
+                const CircleAvatar(
                   radius: 36,
                   backgroundColor: AppColors.creamWheat,
                   child: Icon(
@@ -75,14 +83,39 @@ class ProfileScreen extends StatelessWidget {
                     color: AppColors.primaryOlive,
                   ),
                 ),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 Text(
-                  'Muhammad Ali',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  UrduDisplayHelper.localizeName(
+                    authProvider.fullName,
+                    isUrdu,
+                    nameUr: authProvider.fullNameUr,
+                  ),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
+                if (authProvider.email.isNotEmpty)
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      authProvider.email,
+                      style: const TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
                 Text(
-                  'Lahore, Pakistan',
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                  UrduDisplayHelper.localizeLocation(
+                    authProvider.location,
+                    isUrdu,
+                    locationUr: authProvider.locationUr,
+                  ),
+                  style: const TextStyle(
+                    color: AppColors.textMuted,
+                    fontSize: 13,
+                  ),
                 ),
               ],
             ),
@@ -140,7 +173,39 @@ class ProfileScreen extends StatelessWidget {
           _buildSettingsTile(
             Icons.language,
             l10n.language,
-            trailing: isUrdu ? 'اردو (UR)' : 'ENGLISH (EN)',
+            trailingWidget: isUrdu
+                ? const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'اردو ',
+                        style: TextStyle(
+                          color: AppColors.textMuted,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          '(UR)',
+                          style: TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                : const Text(
+                    'ENGLISH (EN)',
+                    style: TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
             onTap: () {
               Navigator.push(
                 context,
@@ -168,7 +233,7 @@ class ProfileScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
-            onTap: () => _confirmSignOut(context),
+            onTap: () => _confirmSignOut(context, l10n),
           ),
         ],
       ),
@@ -178,7 +243,7 @@ class ProfileScreen extends StatelessWidget {
   Widget _buildSettingsTile(
     IconData icon,
     String title, {
-    String? trailing,
+    Widget? trailingWidget,
     required VoidCallback onTap,
   }) {
     return Card(
@@ -194,16 +259,9 @@ class ProfileScreen extends StatelessWidget {
           title,
           style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14),
         ),
-        trailing: trailing != null
-            ? Text(
-                trailing,
-                style: const TextStyle(
-                  color: AppColors.textMuted,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold,
-                ),
-              )
-            : const Icon(Icons.chevron_right, color: AppColors.textMuted),
+        trailing:
+            trailingWidget ??
+            const Icon(Icons.chevron_right, color: AppColors.textMuted),
         onTap: onTap,
       ),
     );

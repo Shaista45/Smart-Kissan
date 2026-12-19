@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/services/api_service.dart';
 
 class FarmNote {
   final String id;
@@ -32,18 +33,24 @@ class FarmNote {
   };
 
   factory FarmNote.fromJson(Map<String, dynamic> json) => FarmNote(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    date: json['date'] as String,
-    section: json['section'] as String,
-    body: json['body'] as String,
+    id: (json['id'] ?? '').toString(),
+    title: (json['title'] ?? 'Field Observation').toString(),
+    date: (json['date'] ?? '').toString(),
+    section: (json['section'] ?? 'Section A-2').toString(),
+    body: (json['body'] ?? '').toString(),
     tags: List<String>.from(json['tags'] as List<dynamic>? ?? const []),
-    hasPhoto: json['hasPhoto'] as bool? ?? false,
+    hasPhoto:
+        (json['hasPhoto'] as bool?) ?? (json['has_photo'] as bool?) ?? false,
   );
 }
 
 class NotesProvider extends ChangeNotifier {
   static const String _storageKey = 'farm_notes_v1';
+
+  final ApiService _apiService;
+
+  NotesProvider({ApiService? apiService})
+    : _apiService = apiService ?? ApiService();
 
   static const List<FarmNote> _defaultNotes = [
     FarmNote(
@@ -94,6 +101,19 @@ class NotesProvider extends ChangeNotifier {
           ),
         );
     }
+
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remote = await _apiService.fetchNotes(userId: userId);
+      if (remote != null && remote.isNotEmpty) {
+        _notes
+          ..clear()
+          ..addAll(remote.map(FarmNote.fromJson));
+        await _persist();
+      }
+    }
+
     _loaded = true;
     notifyListeners();
   }
@@ -136,27 +156,60 @@ class NotesProvider extends ChangeNotifier {
     final formattedDate =
         '${months[now.month - 1]} ${now.day.toString().padLeft(2, '0')}, ${now.year}';
 
-    final note = FarmNote(
+    final resolvedTitle = title.trim().isEmpty
+        ? 'Field Observation'
+        : title.trim();
+    final resolvedBody = body.trim().isEmpty
+        ? 'Logged field inspection in $section.'
+        : body.trim();
+    final resolvedTags = tags.isEmpty ? [section.toUpperCase()] : tags;
+
+    var note = FarmNote(
       id: 'note_${now.microsecondsSinceEpoch}',
-      title: title.trim().isEmpty ? 'Field Observation' : title.trim(),
+      title: resolvedTitle,
       date: formattedDate,
       section: section,
-      body: body.trim().isEmpty
-          ? 'Logged field inspection in $section.'
-          : body.trim(),
-      tags: tags.isEmpty ? [section.toUpperCase()] : tags,
+      body: resolvedBody,
+      tags: resolvedTags,
       hasPhoto: hasPhoto,
     );
 
     _notes.insert(0, note);
     notifyListeners();
     await _persist();
+
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remoteNote = await _apiService.createNote(
+        userId: userId,
+        title: resolvedTitle,
+        section: section,
+        body: resolvedBody,
+        tags: resolvedTags,
+        hasPhoto: hasPhoto,
+        date: formattedDate,
+      );
+      if (remoteNote != null) {
+        final idx = _notes.indexWhere((n) => n.id == note.id);
+        if (idx != -1) {
+          _notes[idx] = FarmNote.fromJson(remoteNote);
+          notifyListeners();
+          await _persist();
+        }
+      }
+    }
   }
 
   Future<void> deleteNote(String id) async {
     _notes.removeWhere((note) => note.id == id);
     notifyListeners();
     await _persist();
+
+    if (await _apiService.hasAuthenticatedSession() &&
+        !id.startsWith('note_')) {
+      await _apiService.deleteNote(id);
+    }
   }
 
   Future<void> updateNote({
@@ -171,17 +224,34 @@ class NotesProvider extends ChangeNotifier {
     if (index == -1) return;
 
     final existing = _notes[index];
+    final updatedTitle = title.trim().isEmpty ? existing.title : title.trim();
+    final updatedBody = body.trim().isEmpty ? existing.body : body.trim();
+    final updatedTags = tags.isEmpty ? [section.toUpperCase()] : tags;
+    final updatedHasPhoto = hasPhoto ?? existing.hasPhoto;
+
     _notes[index] = FarmNote(
       id: existing.id,
-      title: title.trim().isEmpty ? existing.title : title.trim(),
+      title: updatedTitle,
       date: existing.date,
       section: section,
-      body: body.trim().isEmpty ? existing.body : body.trim(),
-      tags: tags.isEmpty ? [section.toUpperCase()] : tags,
-      hasPhoto: hasPhoto ?? existing.hasPhoto,
+      body: updatedBody,
+      tags: updatedTags,
+      hasPhoto: updatedHasPhoto,
     );
     notifyListeners();
     await _persist();
+
+    if (await _apiService.hasAuthenticatedSession() &&
+        !id.startsWith('note_')) {
+      await _apiService.updateNote(
+        noteId: id,
+        title: updatedTitle,
+        section: section,
+        body: updatedBody,
+        tags: updatedTags,
+        hasPhoto: updatedHasPhoto,
+      );
+    }
   }
 
   Future<void> _persist() async {

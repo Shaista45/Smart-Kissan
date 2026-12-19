@@ -6,8 +6,49 @@
   "navNotes": "Notes",
   "navProfile": "Profile",
   "hiFarmer": "Hi, Farmer 👋",
+  "welcomeUser": "Hi, {name} 👋",
+  "@welcomeUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiUser": "Hi, {name} 👋",
+  "@hiUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "weatherForecast": "WEATHER FORECAST",
   "viewForecast": "View Forecast",
+  "humidityLabel": "Humidity: {percent}%",
+  "@humidityLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "windLabel": "Wind: {speed} km/h",
+  "@windLabel": {
+    "placeholders": {
+      "speed": {
+        "type": "int"
+      }
+    }
+  },
+  "confidencePercent": "{percent}% Confidence",
+  "@confidencePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "loadingLabel": "LOADING...",
   "cropDiagnosis": "Crop Diagnosis",
   "cropDiagnosisSubtitle": "Detect crop diseases instantly with AI-powered scanning.",
   "scanYourCrop": "Scan Your Crop",
@@ -25,8 +66,14 @@
   "allCrops": "All Crops",
   "maize": "Maize",
   "sorghum": "Sorghum",
+  "noMatchingDiseases": "No matching diseases found.",
+  "filterEncyclopedia": "FILTER ENCYCLOPEDIA",
+  "cropLabel": "Crop",
+  "severityLabel": "Severity",
+  "applyFilters": "Apply Filters",
   "farmLogs": "Farm Logs",
   "searchNotesHint": "Search notes...",
+  "noMatchingNotes": "No matching farm notes.",
   "scanHistoryTitle": "Scan History",
   "allScans": "All Scans",
   "settingsAndProfile": "Settings & Profile",
@@ -38,6 +85,8 @@
   "language": "Language",
   "darkMode": "Dark Mode",
   "signOut": "Sign Out",
+  "signOutConfirm": "Are you sure you want to sign out?",
+  "cancelLabel": "Cancel",
   "languageTitle": "Language",
   "searchLanguageHint": "Search language...",
   "applyLanguage": "Apply Language",
@@ -54,6 +103,34 @@
   "remindersTitle": "Reminders",
   "today": "TODAY",
   "tomorrow": "TOMORROW",
+  "noRemindersToday": "No reminders for today.",
+  "noRemindersTomorrow": "No reminders for tomorrow.",
   "editProfile": "Edit Profile",
-  "saveChanges": "Save Changes"
+  "saveChanges": "Save Changes",
+  "diseaseDetailTitle": "DISEASE DETAIL",
+  "infectedLeafBanner": "INFECTED LEAF SYMPTOM IMAGE",
+  "overview": "OVERVIEW",
+  "identificationAndSymptoms": "IDENTIFICATION & SYMPTOMS",
+  "recommendedManagement": "RECOMMENDED MANAGEMENT",
+  "chemicalTreatment": "CHEMICAL TREATMENT",
+  "organicTreatment": "ORGANIC TREATMENT",
+  "preventionAndHygiene": "PREVENTION & FIELD HYGIENE",
+  "dosageLabel": "DOSAGE",
+  "scheduleLabel": "SCHEDULE",
+  "precautionLabel": "PRECAUTION",
+  "high": "HIGH",
+  "medium": "MEDIUM",
+  "moderate": "MODERATE",
+  "low": "LOW",
+  "maizeUpper": "MAIZE",
+  "sorghumUpper": "SORGHUM",
+  "fungal": "FUNGAL",
+  "affectsCropLabel": "Affects {crop} crops",
+  "@affectsCropLabel": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -13,8 +13,12 @@ mobile_app/.pub/
 *.swp
 *.lock
 
-# Environment & Models
+# Environment, Secrets & Models
+.env
 backend/.env
+secrets.json
+mobile_app/secrets.json
+**/__pycache__/
 backend/__pycache__/
 ai_model/datasets/raw/*
 !ai_model/datasets/raw/.gitkeep

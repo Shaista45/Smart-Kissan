@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/services/api_service.dart';
 
 class ScanRecord {
   final String id;
@@ -32,18 +33,28 @@ class ScanRecord {
   };
 
   factory ScanRecord.fromJson(Map<String, dynamic> json) => ScanRecord(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    crop: json['crop'] as String,
-    date: json['date'] as String,
-    confidence: json['confidence'] as int,
-    isHealthy: json['isHealthy'] as bool,
+    id: (json['id'] ?? '').toString(),
+    title:
+        (json['title'] ?? json['predicted_disease'] ?? 'Unknown').toString(),
+    crop: (json['crop'] ?? json['crop_type'] ?? 'Maize').toString(),
+    date: (json['date'] ?? json['date_label'] ?? 'May 24, 2026').toString(),
+    confidence:
+        (json['confidence'] as num?)?.toInt() ??
+        (json['confidence_score'] as num?)?.toInt() ??
+        90,
+    isHealthy:
+        (json['isHealthy'] as bool?) ?? (json['is_healthy'] as bool?) ?? false,
     tags: List<String>.from(json['tags'] as List<dynamic>? ?? const []),
   );
 }
 
 class ScanHistoryProvider extends ChangeNotifier {
   static const String _storageKey = 'scan_history_v1';
+
+  final ApiService _apiService;
+
+  ScanHistoryProvider({ApiService? apiService})
+    : _apiService = apiService ?? ApiService();
 
   static const List<ScanRecord> _defaultScans = [
     ScanRecord(
@@ -128,13 +139,27 @@ class ScanHistoryProvider extends ChangeNotifier {
         );
       notifyListeners();
     }
+
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remote = await _apiService.fetchScans(userId: userId);
+      if (remote != null && remote.isNotEmpty) {
+        _scans
+          ..clear()
+          ..addAll(remote.map(ScanRecord.fromJson));
+        notifyListeners();
+        await _persist();
+      }
+    }
   }
 
   List<ScanRecord> filterScans(String cropFilter, String query) {
     final trimmed = query.trim().toLowerCase();
     return _scans.where((scan) {
       final matchesCrop = cropFilter == 'All Scans' || scan.crop == cropFilter;
-      final matchesQuery = trimmed.isEmpty ||
+      final matchesQuery =
+          trimmed.isEmpty ||
           scan.title.toLowerCase().contains(trimmed) ||
           scan.crop.toLowerCase().contains(trimmed) ||
           scan.tags.any((tag) => tag.toLowerCase().contains(trimmed));
@@ -165,6 +190,8 @@ class ScanHistoryProvider extends ChangeNotifier {
       'Dec',
     ];
     final date = '${months[now.month - 1]} ${now.day}, ${now.year}';
+    final resolvedTags =
+        tags ?? [crop.toUpperCase(), isHealthy ? 'NO DISEASE' : 'FUNGAL'];
     final record = ScanRecord(
       id: 'scan_${now.microsecondsSinceEpoch}',
       title: title,
@@ -172,15 +199,36 @@ class ScanHistoryProvider extends ChangeNotifier {
       date: date,
       confidence: confidence,
       isHealthy: isHealthy,
-      tags: tags ??
-          [
-            crop.toUpperCase(),
-            isHealthy ? 'NO DISEASE' : 'FUNGAL',
-          ],
+      tags: resolvedTags,
     );
     _scans.insert(0, record);
     notifyListeners();
+    await _persist();
 
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remoteScan = await _apiService.createScan(
+        userId: userId,
+        cropType: crop,
+        predictedDisease: title,
+        confidenceScore: confidence,
+        isHealthy: isHealthy,
+        tags: resolvedTags,
+        dateLabel: date,
+      );
+      if (remoteScan != null) {
+        final idx = _scans.indexWhere((s) => s.id == record.id);
+        if (idx != -1) {
+          _scans[idx] = ScanRecord.fromJson(remoteScan);
+          notifyListeners();
+          await _persist();
+        }
+      }
+    }
+  }
+
+  Future<void> _persist() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _storageKey,

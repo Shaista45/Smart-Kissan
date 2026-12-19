@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 import '../../core/constants/api_constants.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/localization/app_localizations.dart';
+import '../../core/localization/locale_provider.dart';
+import '../../core/utils/urdu_display_helper.dart';
+import '../authentication/auth_provider.dart';
 import '../disease_detection/image_capture_screen.dart';
 import '../reminders/reminders_screen.dart';
 import '../scan_history/scan_history_provider.dart';
@@ -15,51 +18,113 @@ class HomeScreen extends StatelessWidget {
 
   const HomeScreen({super.key, this.onSwitchTab});
 
+  String _localizedWeatherCondition(String rawCondition, bool isUrdu) {
+    if (!isUrdu) return rawCondition;
+    final upper = rawCondition.trim().toUpperCase();
+    if (upper.contains('PARTLY CLOUDY') ||
+        upper.contains('FEW CLOUDS') ||
+        upper.contains('SCATTERED CLOUDS')) {
+      return 'جزوی ابر آلود';
+    }
+    if (upper.contains('THUNDER')) {
+      return 'گرج چمک کے ساتھ بارش';
+    }
+    if (upper.contains('RAIN') || upper.contains('SHOWER')) {
+      return 'بارش';
+    }
+    if (upper.contains('SUNNY')) {
+      return 'دھوپ';
+    }
+    if (upper.contains('CLEAR')) {
+      return 'صاف موسم';
+    }
+    if (upper.contains('CLOUD') || upper.contains('OVERCAST')) {
+      return 'ابر آلود';
+    }
+    if (upper.contains('MIST') ||
+        upper.contains('FOG') ||
+        upper.contains('HAZE') ||
+        upper.contains('SMOKE')) {
+      return 'دھند';
+    }
+    return rawCondition;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final isUrdu = context.watch<LocaleProvider>().isUrdu;
     final scanProvider = context.watch<ScanHistoryProvider>();
     final weatherProvider = context.watch<WeatherProvider>();
+    final authProvider = context.watch<AuthProvider>();
     final weather = weatherProvider.weatherData;
     final latestScan = scanProvider.latestScan;
+
+    final displayName = UrduDisplayHelper.localizeName(
+      authProvider.fullName,
+      isUrdu,
+      nameUr: authProvider.fullNameUr,
+    );
+    final rawLocation =
+        weather?.cityName ??
+        (authProvider.location.isNotEmpty
+            ? authProvider.location
+            : ApiConstants.defaultCity);
+    final displayLocation = UrduDisplayHelper.localizeLocation(
+      rawLocation,
+      isUrdu,
+      locationUr: weather == null ? authProvider.locationUr : null,
+    );
 
     return Scaffold(
       backgroundColor: AppColors.backgroundLight,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.hiFarmer,
-              style: const TextStyle(
-                color: AppColors.textDark,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            Row(
-              children: [
-                const Icon(
-                  Icons.location_on,
-                  size: 14,
-                  color: AppColors.textMuted,
+        toolbarHeight: isUrdu ? 96 : kToolbarHeight,
+        title: Padding(
+          padding: EdgeInsets.only(bottom: isUrdu ? 6 : 2),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.welcomeUser(displayName),
+                softWrap: true,
+                style: TextStyle(
+                  color: AppColors.textDark,
+                  fontSize: isUrdu ? 19 : 20,
+                  fontWeight: FontWeight.bold,
+                  height: isUrdu ? 1.95 : null,
+                  leadingDistribution: TextLeadingDistribution.even,
                 ),
-                const SizedBox(width: 4),
-                Flexible(
-                  child: Text(
-                    weather?.cityName ?? ApiConstants.defaultCity,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.textMuted,
-                      fontSize: 13,
+              ),
+              SizedBox(height: isUrdu ? 6 : 2),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.location_on,
+                    size: 14,
+                    color: AppColors.textMuted,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      displayLocation,
+                      softWrap: true,
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontSize: 13,
+                        height: isUrdu ? 1.95 : null,
+                        leadingDistribution: TextLeadingDistribution.even,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
         actions: [
           IconButton(
@@ -87,11 +152,16 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
         children: [
+          Padding(
+            padding: EdgeInsets.only(bottom: isUrdu ? 14 : 8),
+            child: const SizedBox.shrink(),
+          ),
+
           // Weather Forecast Card
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: BoxDecoration(
               color: AppColors.slateSky.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(16),
@@ -104,21 +174,28 @@ class HomeScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.cloud_outlined,
-                          color: AppColors.primaryOlive,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          l10n.weatherForecast,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.cloud_outlined,
+                            color: AppColors.primaryOlive,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              l10n.weatherForecast,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                                height: isUrdu ? 1.8 : null,
+                                leadingDistribution:
+                                    TextLeadingDistribution.even,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     Row(
                       mainAxisSize: MainAxisSize.min,
@@ -146,9 +223,11 @@ class HomeScreen extends StatelessWidget {
                           },
                           child: Text(
                             l10n.viewForecast,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.primaryOlive,
                               fontSize: 12,
+                              height: isUrdu ? 1.8 : null,
+                              leadingDistribution: TextLeadingDistribution.even,
                             ),
                           ),
                         ),
@@ -156,6 +235,7 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 6),
                 if (weatherProvider.isLoading && weather == null)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 14),
@@ -167,46 +247,61 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            weather != null
-                                ? '${weather.temperature.round()}°C'
-                                : '--°C',
-                            style: const TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
+                      Flexible(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              weather != null
+                                  ? '${weather.temperature.round()}°C'
+                                  : '--°C',
+                              style: const TextStyle(
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          Text(
-                            weather?.condition ?? 'LOADING...',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textMuted,
+                            Text(
+                              weather != null
+                                  ? _localizedWeatherCondition(
+                                      weather.condition,
+                                      isUrdu,
+                                    )
+                                  : l10n.loadingLabel,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textMuted,
+                                height: isUrdu ? 1.85 : null,
+                                leadingDistribution:
+                                    TextLeadingDistribution.even,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
+                      const SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
                             weather != null
-                                ? 'Humidity: ${weather.humidity}%'
-                                : 'Humidity: --%',
-                            style: const TextStyle(
+                                ? l10n.humidityLabel(weather.humidity)
+                                : l10n.humidityLabel(0),
+                            style: TextStyle(
                               fontSize: 12,
                               color: AppColors.textMuted,
+                              height: isUrdu ? 1.85 : null,
+                              leadingDistribution: TextLeadingDistribution.even,
                             ),
                           ),
                           Text(
                             weather != null
-                                ? 'Wind: ${weather.windSpeedKmh.round()} km/h'
-                                : 'Wind: -- km/h',
-                            style: const TextStyle(
+                                ? l10n.windLabel(weather.windSpeedKmh.round())
+                                : l10n.windLabel(0),
+                            style: TextStyle(
                               fontSize: 12,
                               color: AppColors.textMuted,
+                              height: isUrdu ? 1.85 : null,
+                              leadingDistribution: TextLeadingDistribution.even,
                             ),
                           ),
                         ],
@@ -230,16 +325,23 @@ class HomeScreen extends StatelessWidget {
               children: [
                 Text(
                   l10n.cropDiagnosis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
+                    height: isUrdu ? 1.9 : null,
+                    leadingDistribution: TextLeadingDistribution.even,
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   l10n.cropDiagnosisSubtitle,
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 13,
+                    height: isUrdu ? 1.9 : null,
+                    leadingDistribution: TextLeadingDistribution.even,
+                  ),
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton.icon(
@@ -257,13 +359,20 @@ class HomeScreen extends StatelessWidget {
                   ),
                   label: Text(
                     l10n.scanYourCrop,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.primaryOlive,
                       fontWeight: FontWeight.bold,
+                      height: isUrdu ? 1.9 : null,
+                      leadingDistribution: TextLeadingDistribution.even,
                     ),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
+                    minimumSize: Size.zero,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: isUrdu ? 12 : 10,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -281,18 +390,21 @@ class HomeScreen extends StatelessWidget {
                 '${scanProvider.totalScans}',
                 l10n.totalScans,
                 AppColors.primaryOlive,
+                isUrdu,
               ),
               const SizedBox(width: 10),
               _buildStatCard(
                 '${scanProvider.healthyCount}',
                 l10n.healthy,
                 AppColors.accentLime,
+                isUrdu,
               ),
               const SizedBox(width: 10),
               _buildStatCard(
                 '${scanProvider.diseaseCount}',
                 l10n.diseases,
                 AppColors.warmOrange,
+                isUrdu,
               ),
             ],
           ),
@@ -304,10 +416,12 @@ class HomeScreen extends StatelessWidget {
             children: [
               Text(
                 l10n.recentActivity,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 13,
                   color: AppColors.textMuted,
+                  height: isUrdu ? 1.85 : null,
+                  leadingDistribution: TextLeadingDistribution.even,
                 ),
               ),
               GestureDetector(
@@ -321,10 +435,12 @@ class HomeScreen extends StatelessWidget {
                 },
                 child: Text(
                   l10n.viewHistory,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     color: AppColors.primaryOlive,
                     fontWeight: FontWeight.w600,
+                    height: isUrdu ? 1.85 : null,
+                    leadingDistribution: TextLeadingDistribution.even,
                   ),
                 ),
               ),
@@ -341,6 +457,10 @@ class HomeScreen extends StatelessWidget {
                 side: BorderSide(color: Colors.grey.shade200),
               ),
               child: ListTile(
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: isUrdu ? 8 : 4,
+                ),
                 onTap: () {
                   Navigator.push(
                     context,
@@ -362,16 +482,20 @@ class HomeScreen extends StatelessWidget {
                 ),
                 title: Text(
                   _localizedScanTitle(latestScan.title, l10n),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
+                    height: isUrdu ? 1.9 : null,
+                    leadingDistribution: TextLeadingDistribution.even,
                   ),
                 ),
                 subtitle: Text(
-                  '${latestScan.crop} • ${latestScan.confidence}% Confidence',
-                  style: const TextStyle(
+                  '${_localizedCropName(latestScan.crop, l10n)} • ${l10n.confidencePercent(latestScan.confidence)}',
+                  style: TextStyle(
                     color: AppColors.textMuted,
                     fontSize: 12,
+                    height: isUrdu ? 1.85 : null,
+                    leadingDistribution: TextLeadingDistribution.even,
                   ),
                 ),
                 trailing: const Icon(
@@ -383,6 +507,17 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  String _localizedCropName(String crop, AppLocalizations l10n) {
+    switch (crop.toLowerCase()) {
+      case 'maize':
+        return l10n.maize;
+      case 'sorghum':
+        return l10n.sorghum;
+      default:
+        return crop;
+    }
   }
 
   String _localizedScanTitle(String title, AppLocalizations l10n) {
@@ -400,10 +535,18 @@ class HomeScreen extends StatelessWidget {
     }
   }
 
-  Widget _buildStatCard(String value, String label, Color accentColor) {
+  Widget _buildStatCard(
+    String value,
+    String label,
+    Color accentColor,
+    bool isUrdu,
+  ) {
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: EdgeInsets.symmetric(
+          horizontal: 6,
+          vertical: isUrdu ? 16 : 14,
+        ),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(12),
@@ -422,10 +565,13 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               label,
-              style: const TextStyle(
-                fontSize: 10,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: isUrdu ? 11 : 10,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textMuted,
+                height: isUrdu ? 1.85 : null,
+                leadingDistribution: TextLeadingDistribution.even,
               ),
             ),
           ],

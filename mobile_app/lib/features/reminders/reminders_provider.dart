@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/services/api_service.dart';
 
 class ReminderTask {
   final String id;
@@ -32,18 +33,26 @@ class ReminderTask {
   };
 
   factory ReminderTask.fromJson(Map<String, dynamic> json) => ReminderTask(
-    id: json['id'] as String,
-    title: json['title'] as String,
-    subtitle: json['subtitle'] as String,
-    time: json['time'] as String,
-    dayGroup: json['dayGroup'] as String,
-    taskType: json['taskType'] as String? ?? 'General',
-    isCompleted: json['isCompleted'] as bool? ?? false,
+    id: (json['id'] ?? '').toString(),
+    title: (json['title'] ?? 'Scheduled Task').toString(),
+    subtitle: (json['subtitle'] ?? '').toString(),
+    time: (json['time'] ?? '08:30 AM').toString(),
+    dayGroup: (json['dayGroup'] ?? json['day_group'] ?? 'TODAY').toString(),
+    taskType: (json['taskType'] ?? json['task_type'] ?? 'General').toString(),
+    isCompleted:
+        (json['isCompleted'] as bool?) ??
+        (json['is_completed'] as bool?) ??
+        false,
   );
 }
 
 class RemindersProvider extends ChangeNotifier {
   static const String _storageKey = 'reminders_v1';
+
+  final ApiService _apiService;
+
+  RemindersProvider({ApiService? apiService})
+    : _apiService = apiService ?? ApiService();
 
   static List<ReminderTask> _buildDefaults() => [
     ReminderTask(
@@ -97,6 +106,19 @@ class RemindersProvider extends ChangeNotifier {
         );
       notifyListeners();
     }
+
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remote = await _apiService.fetchReminders(userId: userId);
+      if (remote != null && remote.isNotEmpty) {
+        _tasks
+          ..clear()
+          ..addAll(remote.map(ReminderTask.fromJson));
+        notifyListeners();
+        await _persist();
+      }
+    }
   }
 
   Future<void> toggleReminder(String id, bool completed) async {
@@ -105,6 +127,14 @@ class RemindersProvider extends ChangeNotifier {
     _tasks[idx].isCompleted = completed;
     notifyListeners();
     await _persist();
+
+    if (await _apiService.hasAuthenticatedSession() &&
+        !id.startsWith('rem_')) {
+      await _apiService.toggleReminder(
+        reminderId: id,
+        isCompleted: completed,
+      );
+    }
   }
 
   Future<void> addReminder({
@@ -115,12 +145,17 @@ class RemindersProvider extends ChangeNotifier {
     required String taskType,
   }) async {
     final normalizedGroup = dayGroup == 'TODAY' ? 'TODAY' : 'TOMORROW';
+    final resolvedTitle = title.trim().isEmpty
+        ? '$taskType Task'
+        : title.trim();
+    final resolvedSubtitle = subtitle.trim().isEmpty
+        ? '$taskType scheduled reminder'
+        : subtitle.trim();
+
     final task = ReminderTask(
       id: 'rem_${DateTime.now().microsecondsSinceEpoch}',
-      title: title.trim().isEmpty ? '$taskType Task' : title.trim(),
-      subtitle: subtitle.trim().isEmpty
-          ? '$taskType scheduled reminder'
-          : subtitle.trim(),
+      title: resolvedTitle,
+      subtitle: resolvedSubtitle,
       time: time,
       dayGroup: normalizedGroup,
       taskType: taskType,
@@ -128,6 +163,27 @@ class RemindersProvider extends ChangeNotifier {
     _tasks.insert(0, task);
     notifyListeners();
     await _persist();
+
+    final userId = await _apiService.getSavedUserId();
+    final isAuthed = await _apiService.hasAuthenticatedSession();
+    if (isAuthed && userId != null) {
+      final remoteTask = await _apiService.createReminder(
+        userId: userId,
+        title: resolvedTitle,
+        subtitle: resolvedSubtitle,
+        time: time,
+        dayGroup: normalizedGroup,
+        taskType: taskType,
+      );
+      if (remoteTask != null) {
+        final idx = _tasks.indexWhere((t) => t.id == task.id);
+        if (idx != -1) {
+          _tasks[idx] = ReminderTask.fromJson(remoteTask);
+          notifyListeners();
+          await _persist();
+        }
+      }
+    }
   }
 
   Future<void> _persist() async {

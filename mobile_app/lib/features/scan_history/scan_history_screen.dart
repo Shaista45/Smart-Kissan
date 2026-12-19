@@ -66,6 +66,7 @@ class _ScanHistoryScreenState extends State<ScanHistoryScreen> {
         context,
         MaterialPageRoute(
           builder: (_) => DiseaseDetailsScreen(
+            disease: matched,
             title: matched!.name,
             subtitle:
                 '${matched.crop} • Scanned on ${scan.date} (${scan.confidence}% confidence)',
